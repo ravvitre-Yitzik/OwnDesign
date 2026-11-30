@@ -55,6 +55,11 @@ other users refused; a phone width with a long unbroken word; the scripted backe
 (503 although it holds a made-up key); the editor header with the advisor tab compared with the designer's
 view (the known overflow at 900 px, with a cap).
 
+| `backend/tests/test_estimate.py` | integration, edge | budget API: round trip, exact totals, invalid input, statuses, isolation between clients and studios, suspended studio, concurrent saves |
+| `backend/tests/test_estimate_db.py` | database, edge | `replace_estimate` atomicity and limits, cascade, read-only RLS, anonymous caller |
+| `backend/tests/test_e2e_budget.py` | end to end, edge | budget journeys: build and save, sample, statuses, CSV export and import, invalid input, strangers, designer, suspended studio, links, print, phone width |
+| `frontend/tests/budget-logic.test.js` | unit, edge | amounts, parsing limits, budget statuses, CSV export, import and decoding, the example file |
+
 ## Required after every change
 
 End to end, regression (both full suites) and edge cases for the change (`CLAUDE.md`, step 5).
@@ -68,6 +73,8 @@ Source: `.github/workflows/ci.yml`. Report only: a red check does not block a me
 | `frontend` | every push to `dev`/`main`, every pull request | `npm test` |
 | `backend` | push to `dev`/`main` only | the full suite, browser journeys included, against the dev Supabase project |
 | `backend-unit` | pull requests only | the suite with no secrets: unit tests run, the rest skip (upstream measured 22 passed, 78 skipped before the advisor; this branch after the second merge of `upstream/dev`: 99 passed, 123 skipped, all skips because `backend/.env` is missing, run in a clean worktree with Python 3.14, while CI uses 3.13) |
+
+| `backend-unit` | pull requests only | the suite with no secrets: unit tests run, the rest skip (22 passed, 215 skipped, checked locally without secrets) |
 
 - A pull request never gets secrets, also not from a branch of this repository. A pull request from
   `dev` to `main` still shows the full run, because checks attach to the commit and `dev` was pushed.
@@ -116,6 +123,9 @@ item API, validation, isolation, Data API denial, quota race, suspended studio, 
 detector) and the three new browser journeys in `test_e2e_design.py` (real model), because the local
 `backend/.env` keys are empty and the `room_items` migration is not applied to the dev project. With empty keys
 the integration modules error at fixture setup instead of skipping.
+
+2026-11-26, with the budget and shopping list, locally: backend 237 passed, 0 failed, 0 skipped (before this change: 100 passed), frontend 92 passed (before: 57). Python 3.13 is
+needed locally: uv may otherwise pick a newer Python for which `pyyaml` has no prebuilt package.
 
 2026-11-26, after merging pull requests #9, #8 and #14: backend 100 passed (9 browser tests; the guest journey
 

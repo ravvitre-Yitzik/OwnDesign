@@ -60,6 +60,11 @@ Item detection (`supabase/migrations/20261126120000_owned_items.sql`, proposed):
 SELECT through `projects`; service role may insert and delete but not update), the private bucket `models`, and the
 function `append_existing_items` (service role only).
 
+Budget (`supabase/migrations/20261127090000_estimates.sql`): `project_estimates` (one per project: currency),
+`estimate_items` (ordered lines, at most 200). Same SELECT rule through `projects`. The list is only written by
+the database function `replace_estimate` (service role), which replaces it in one transaction under a
+per-project advisory lock.
+
 ## Plan geometry
 
 One JSON document per version, validated in `backend/app/schemas.py` and edited by pure functions in
@@ -278,3 +283,16 @@ Table `budget_items` (up to 300 lines per project; kind `furniture`, `finish` or
 studio gets 403), `GET .../budget/suggestions` derives lines from the latest plan and the finishes and saves nothing.
 The target range and currency come from the brief. A line whose furniture type or room left the plan is returned with
 `stale: true`. UI: `budget.html`, logic in `frontend/js/budget-logic.js`.
+
+## Budget and shopping list
+
+- API (`backend/app/routes/estimate.py`): `GET` and `PUT /v1/projects/{id}/estimate`, `GET /v1/estimate/sample`
+  (`backend/app/data/sample_shopping_list.json`, synthetic, ILS; validated when the app starts). `PUT` replaces
+  the whole list and goes through `_writable_project`.
+- Money is whole currency units, quantities have two decimals; each line is rounded half up, then summed. The
+  server returns amounts, totals and the status against the brief's budget (`no_items`, `no_budget`,
+  `currency_mismatch`, `under`, `within`, `over`). Nothing is converted between currencies.
+- Frontend: `budget.html`, `js/pages/budget.js`, pure logic and CSV in `js/budget-logic.js`. The page repeats
+  the arithmetic to show totals while typing. CSV import (up to 1 MB, UTF-8 or windows-1252, comma, semicolon
+  or tab) is all or nothing, matches columns by name and changes only the page until saved. Exported cells that
+  could run as spreadsheet formulas get a leading apostrophe.

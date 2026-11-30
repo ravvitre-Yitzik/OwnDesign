@@ -117,8 +117,23 @@ server recognises it, and the items the client keeps go to the brief and to "My 
 
 Saved advisor conversations and suggestions on the plan, renderings, budget, dossier,
 task deadlines and notifications, saved and applied studio branding, invitation emails, per-project team permissions, a production database (see [deployment.md](deployment.md)),
+
+## Built: budget and shopping list
+
+- One list per project (`budget.html`): category, room, quantity, unit and unit price; subtotals and a total,
+  compared with the brief's budget. Four currencies, no conversion.
+- A synthetic sample list, CSV import and export, and a print view. Prices are illustrative, not quotes.
+- The client and the studio's designers see and edit the same list.
+
+## Not built yet
+
+Renderings, dossier,
+messaging and tasks, saved and applied studio branding, invitation emails, per-project team permissions, deployment,
 rate limiting, subscriptions and credits.
 
 ## Next
 
 Per the PRD: renderings, version comparison, budget and shopping list, dossier and handoff, messaging, studio branding ([open-items.md](open-items.md) lists what must be settled before production).
+
+Per the PRD: renderings, version comparison, dossier and handoff, messaging and
+tasks, studio branding ([open-items.md](open-items.md) lists what must be settled before production).

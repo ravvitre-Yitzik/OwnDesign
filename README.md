@@ -122,5 +122,15 @@ The migration only adds objects; it does not change or delete existing data.
 ## Not in Phase 1
 
 Renderings, dossier, messaging and tasks, studio
+
+## Budget and shopping list
+
+`budget.html` (linked from the project list and the project pages): one shopping list per project, compared with
+the brief's budget, with CSV import and export (example: `frontend/samples/shopping-list-example.csv`) and a
+print view. The sample list uses synthetic prices. Needs migration `20261127090000_estimates.sql`.
+
+## Not in Phase 1
+
+Design brief, moodboards, AI consultant, renderings, dossier, messaging and tasks, studio
 branding, invitation emails (the designer copies an invite link), per-project team permissions,
 Rate limiting, subscriptions and credits.

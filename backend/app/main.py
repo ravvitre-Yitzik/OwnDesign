@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.db import settings
 from app.responses import fail, ok
-from app.routes import advisor, consultant, design, exports, projects, studios, layout_audit, project_messages, partition, tasks, walk, room, detection, budget
+from app.routes import advisor, consultant, design, exports, projects, studios, layout_audit, project_messages, partition, tasks, walk, room, detection, budget, estimate
 
 log = logging.getLogger(__name__)
 MAX_BODY_BYTES = 2_000_000  # a full 1000-item plan is well under this
@@ -25,6 +25,8 @@ app.include_router(projects.router)
 app.include_router(advisor.router)
 app.include_router(design.catalog_router)
 app.include_router(design.router)
+app.include_router(estimate.router)
+app.include_router(estimate.sample_router)
 app.include_router(consultant.router)
 app.include_router(partition.router)
 app.include_router(layout_audit.router)

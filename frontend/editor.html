@@ -34,6 +34,8 @@
     <div class="group">
       <span class="chip caution" title="Conceptual plan. Not for construction. Requires review by a qualified professional."><span class="icon" aria-hidden="true" style="font-size: 14px">warning</span><span>Conceptual<span class="wide"> — Non-Structural Review</span></span></span>
       <button id="export" type="button" aria-label="Export plan" hidden><span class="icon" aria-hidden="true">download</span><span class="wide">Export</span></button>
+
+      <button id="consultant-toggle" type="button" hidden aria-expanded="false" aria-controls="consultant-panel" title="Design Consultant"><span class="icon" aria-hidden="true">forum</span><span class="wide">Consultant</span></button>
       <button class="primary" id="save" type="button" aria-label="Save plan"><span class="icon" aria-hidden="true">save</span><span class="wide">Save plan</span></button>
       <button id="account" class="wide" type="button"></button>
     </div>
@@ -115,6 +117,8 @@
           <button type="button" data-move="right" aria-label="Step right"><span class="icon" aria-hidden="true">arrow_forward</span></button>
         </div>
       </section>
+
+      <aside class="consultant" id="consultant-panel" hidden aria-labelledby="consultant-title"></aside>
     </div>
 
     <section class="compare" id="compare" hidden aria-labelledby="cmp-title">

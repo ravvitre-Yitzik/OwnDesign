@@ -200,6 +200,18 @@ relies on its browser route block to keep consultant messages away from OpenAI; 
 
 `python -m http.server` can refuse connections on a loaded machine.
 
+## Realtime consultant
+
+- `backend/tests/test_consultant_context.py`, `_prompt.py`, `_stream.py`, `_wiring.py`: pure, no database or
+  network (88 tests, with `test_geometry.py`).
+- `backend/tests/test_consultant_sessions.py`: sessions, isolation, cap, streaming against real Supabase
+  (needs `backend/.env`; written but not yet run).
+- `backend/tests/test_e2e_consultant.py`: the editor panel in Chromium with the API mocked (14 tests, no
+  Supabase needed; it creates a temporary `frontend/js/config.js` if none exists).
+- `frontend/tests/consultant.test.js`: SSE parser, markdown, panel logic (60 frontend tests in total).
+- Not verified: real OpenAI streaming (event types were taken from the SDK), SSE through the Railway proxy,
+  answer quality on real plans.
+
 ## Not covered
 
 Real touch devices (pinch zoom), browsers other than Chromium, screen readers, load, a studio with

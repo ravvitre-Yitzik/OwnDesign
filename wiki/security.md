@@ -314,3 +314,12 @@ finding. Checked: re-analysis only after an RLS-scoped lookup of the image by id
 from the database, never from the request; the composite foreign key and trigger stop an analysis pointing at
 another project's or a non-inspiration image; the cooldown and profile queries run with the user's JWT; the new
 UI uses no `innerHTML` and hex-validated colours only.
+
+## Realtime consultant (2026-11-26)
+
+`security-review` over the branch's seven commits: no finding at confidence 8 or above. Checked: session and
+version reads go through the caller's RLS client and are filtered by project; the working plan is validated
+data and grants nothing; context is escaped and kept out of the system prompt; replies are rendered from text
+only (browser test with `<img onerror>`, `<script>` and `javascript:` links). Not run here for lack of a
+Supabase configuration: `backend/tests/test_consultant_sessions.py` (RLS and tenant isolation of sessions).
+Run it against a real project before merging.

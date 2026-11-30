@@ -132,3 +132,6 @@ From `specs/item-detection.md`, section 13; they become decisions only when the 
 - **Detection runs in the request**, about 0.1 s per image locally, with the plan-export concurrency limits.
 - **Only accepted items are stored**; they go to the brief and to "My items" in the editor palette, never onto the plan by themselves.
 - **Confidence threshold 0.4**, "Not sure" below 0.6.
+
+- **Realtime consultant (2026-11-26):** the existing consultant is extended, not replaced. The spec's open questions were decided as: extend `ai_conversations`/`ai_messages`; clients and designers both use it; the editor's unsaved plan is sent as the working plan; several sessions per project; markdown replies through an in-house safe renderer; panel in the editor, `consultant.html` kept. Applying changes to the plan is a later phase and will happen in the browser (existing save flow), never in the backend. Spec and plan: `Consultant_Realtime_Spec.md`, `Consultant_Implementation_Plan.md`.
+- **Streamed messages are stored once at the end** because `ai_messages` has update and delete revoked for the service role; an interrupted stream keeps its text and its daily slot.

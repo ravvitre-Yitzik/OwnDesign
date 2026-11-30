@@ -895,3 +895,14 @@ the isolation test, stale dialog answers and error messages. Pages: [security](s
 
 ## [2026-11-26] test | Item detection verified
 Backend 163 passed, frontend 61 passed, locally with the real model. Pages: [testing](testing.md).
+
+## [2026-11-26] build | Realtime consultant, phase 1
+Contextual streaming chat: sessions migration, context builder, prompt module, SSE endpoint, editor side panel,
+safe markdown. Commits `339edaa`, `0779e50`, `914c56d`, `2919f37`, `0728349`, `d980326`, `ea3b9eb` on
+`realtime-consultant`. Pages: [architecture](architecture.md), [decisions](decisions.md), [testing](testing.md).
+
+## [2026-11-26] test | Realtime consultant verified (without Supabase)
+Runnable backend suites 102 passed, panel browser journeys 14 passed, frontend 60 passed. Supabase-backed suites could not run (no `backend/.env`).
+
+## [2026-11-26] security | Realtime consultant review
+No finding at confidence 8 or above; see [security](security.md).

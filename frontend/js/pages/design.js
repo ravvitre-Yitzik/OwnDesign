@@ -538,6 +538,8 @@ function addPaletteToBrief() {
     state.styleSaving = false;
     renderStyleButton();
   });
+}
+
 // ---- existing-item detection: the server runs the model; nothing is kept until the user chooses ------------------
 
 let detection = { token: null, asset: null, groups: [] }; // token: one per opening, so a late answer for an earlier one is ignored

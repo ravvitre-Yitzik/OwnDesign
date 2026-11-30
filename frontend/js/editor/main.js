@@ -10,6 +10,7 @@ import { KEYS, load, save as store } from "../store.js";
 import { $, action, h, run, showStudio, toast } from "../ui.js";
 import { mountCompare } from "./compare.js";
 import { renderInspector } from "./panel.js?v=openings";
+import { initConsultant } from "./consultant-panel.js";
 import { attachPointer, zoomAt } from "./pointer.js";
 import { draw, drawClientPlan, visibleArea } from "./render.js?v=isolated-room";
 
@@ -65,6 +66,8 @@ function selectRoom(id) {
   if (id) canvas.querySelector('g[data-room="' + CSS.escape(id) + '"]')?.focus({preventScroll:true});
   else canvas.focus({preventScroll:true});
 }
+
+let consultant = null; // the side panel, only for a saved project
 
 const state = {
   history: null,
@@ -192,9 +195,10 @@ function render() {
   const indicator = $("#status-save");
   const message = state.project
     ? isDirty() ? "Unsaved changes" : latest ? `Saved · v${latest.version_no}` : "Nothing saved yet"
-    : "Draft · this browser only";
+    : state.signedIn ? "Draft · not saved to your account yet" : "Guest draft · kept in this browser only";
   indicator.dataset.state = state.project && latest && !isDirty() ? "saved" : "pending";
   if (indicator.textContent !== message) indicator.textContent = message;
+  consultant?.onEditorChange();
 }
 
 function fit() {
@@ -295,7 +299,7 @@ function onKey(event) {
   if (!$("#compare").hidden) return; // the comparison handles its own keys and never edits the plan
   // The walkthrough has its own keys (W and D are drawing tools here); only saving still works.
   if (closeWalk && !((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s")) return;
-  if (event.target.closest("input, select, textarea, dialog")) return;
+  if (event.target.closest("input, select, textarea, dialog, #consultant-panel")) return;
   if (state.live || state.previewLine) return; // mid-drag: the drag would overwrite a keyboard edit
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
   const mod = event.ctrlKey || event.metaKey;
@@ -672,6 +676,16 @@ run(async () => {
   state.saved = plan;
   buildChrome(name, role);
   if (state.project) setupCompare();
+
+  // The consultant reads the editor (selection, plan, saved version) and never changes the plan.
+  if (state.project) {
+    consultant = initConsultant({
+      projectId: state.project.id,
+      toggle: $("#consultant-toggle"),
+      panel: $("#consultant-panel"),
+      host: { getSelection: () => state.selection, getPlan: () => editor.plan, isDirty, getVersion: () => state.versions?.[0] ?? null },
+    });
+  }
   fit();
   if (tour && plan.rooms.some(r => r.id === params.get("room"))) selectRoom(params.get("room"));
   if (params.get("save") && state.draft && state.signedIn) openSave();

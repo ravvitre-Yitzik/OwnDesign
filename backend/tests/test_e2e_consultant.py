@@ -116,7 +116,7 @@ def rig(site, page):
 
     page.route("**/v1/**", handler)
     page.route("**/127.0.0.1:54321/**", lambda route: route.fulfill(status=404, body="{}"))
-    page.goto(f"{SITE}/editor.html?project={PID}")
+    page.goto(f"{SITE}/editor.html?project={PID}&mode=edit")
     page.locator("#consultant-toggle").wait_for()
     state.page = page
     return state

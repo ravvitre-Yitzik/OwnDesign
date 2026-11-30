@@ -716,7 +716,7 @@ run(async () => {
     }
     $("#save").before(h("a", {class: "button", href: "atelier.html?project="+encodeURIComponent(projectId)}, "סטודיו לחלופות"));
     role = state.project.access === "view" ? "View only" : `Editing as ${state.project.my_role}`;
-    showStudio(state.project.studio.name);
+    showStudio(state.project.studio?.name ?? "");
     // Starting over from the wizard would discard this saved plan's context, so those links go to the project list.
     $("#tab-wizard").href = state.project.my_role === "designer" ? "studio.html" : "projects.html";
     $("#tab-wizard").textContent = "All projects";
@@ -740,7 +740,7 @@ run(async () => {
     plan = state.draft.plan;
     name = state.draft.name;
     role = "Draft";
-    showStudio(state.draft.studio.name);
+    showStudio(state.draft.studio?.name ?? "");
   }
   state.history = P.history.start(plan);
   state.saved = plan;

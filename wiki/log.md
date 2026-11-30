@@ -793,3 +793,9 @@ test it, the real test results and what still needs checking. Sample data only.
 ## [2026-11-26] test | History and correction verified
 Backend 131 passed (9 browser journeys included), frontend 37 passed, on the dev test project. Pages:
 [testing](testing.md).
+
+## [2026-11-26] build | Product catalog MVP
+Catalog page, mock data, shopping list, export and approval. Frontend 42 passed, geometry 22 passed, two
+stubbed browser journeys passed; integration and real E2E suites not run (no `backend/.env`). Security
+review inline: no high or medium findings. Commits 3233bda, 6806410, 6348a01, 6d76bbb. Updated overview,
+architecture, testing, design, decisions, open-items.

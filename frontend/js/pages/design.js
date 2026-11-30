@@ -816,6 +816,8 @@ run(async () => {
   $("#nav-consultant").href = `consultant.html${query}`;
   $("#nav-tasks").href = `tasks.html${query}`;
 
+$("#nav-catalog").href = `catalog.html${query}`;
+
   initTabs();
   initBrief();
   initFinishes();

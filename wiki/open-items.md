@@ -170,3 +170,9 @@ See [deployment](deployment.md).
 - Invite email text includes the studio and client names, which users choose. They are escaped, but a phishing-style studio name would still reach the client from our sender. Consider a subject without the studio name, or reviewing studio names.
 - The email hero image (`frontend/img/email-hero.jpg`) bakes in the logo; regenerate it if the logo or photo changes.
 - `EMAIL_REDIRECT_TO` must be empty in production (Railway): when set, every invite link goes to that one inbox.
+
+## Product catalog
+
+- Run `cd backend && uv run pytest` on a configured machine; the catalog browser journeys are unverified there.
+- No independent code or security review of the catalog (subagents unavailable).
+- No sync between devices: a designer sees an approval only in the same browser until there is a backend.

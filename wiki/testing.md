@@ -142,6 +142,11 @@ project's version, same version, malformed input, writes nothing), `test_e2e_com
 (browser journeys included), frontend 37 passed. That run caught one bug (the difference view hid version A
 one frame late) and three test mistakes.
 
+2026-11-26 (product catalog), on a machine without `backend/.env` or `uv`: frontend 42 passed;
+`test_geometry.py` 22 passed. The integration and browser suites did **not** run, including
+`test_e2e_catalog.py` as written. Two of its journeys (client, designer) passed in installed Chrome with
+`js/api.js` stubbed; the third (tampered storage, stranger) has never run.
+
 ## Local setup notes
 
 `backend/.env` needs `ALLOWED_ORIGINS` to include both `http://localhost:5500` and `http://127.0.0.1:5500` (the

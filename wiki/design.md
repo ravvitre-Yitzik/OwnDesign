@@ -35,6 +35,10 @@ Page-specific styles that must not affect other pages go in their own file with 
 body class, as `frontend/css/advisor.css` does under `body.advisor`; `app.css` has global classes that
 are easy to collide with ([open-items.md](open-items.md)).
 
+`catalog.html` (product catalog) also has no Stitch screen.
+
+`index.html`, `auth.html`, `projects.html` and `design.html` (brief, materials, moodboard) have no Stitch screen; they follow the design system.
+
 ## Rules for turning a Stitch screen into a page
 
 - Stitch HTML uses the Tailwind CDN and inline scripts. The app uses neither: plain CSS, ES modules,

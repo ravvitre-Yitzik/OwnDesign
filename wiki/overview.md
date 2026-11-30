@@ -73,6 +73,12 @@ designer work on the same floor plan. AI assistance is arriving in phases: so fa
 - Limits: 60 cutouts per project (separate from the 30 photos) and 100 cutout runs per user per day.
 - The model files are not in git; `backend/scripts/fetch_models.py` downloads them and checks each one's SHA-256.
 
+## Built: product catalog MVP (`catalog_mvp.md`)
+
+- `catalog.html`: 24 mock products in 4 categories; category, price and colour filters; price sorting.
+- Favorites, a shopping list with colour, size and quantity, estimated totals, CSV export, PDF through print.
+- Draft / Approved status; the client approves. Everything is stored in the browser only.
+
 ## Not built yet
 
 Saved advisor conversations and suggestions on the plan, renderings, budget, dossier,

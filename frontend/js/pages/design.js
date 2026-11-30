@@ -5,7 +5,11 @@ import * as L from "../design-logic.js";
 import * as R from "../room-logic.js";
 import * as S from "../style-logic.js";
 import * as D from "../detection-logic.js";
+
+import { initNavDrawer } from "../nav-drawer.js";
 import { $, h, run, showStudio } from "../ui.js";
+
+initNavDrawer();
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const requested = new URLSearchParams(location.search).get("project");

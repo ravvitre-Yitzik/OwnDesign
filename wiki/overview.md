@@ -48,6 +48,12 @@ designer work on the same floor plan. AI assistance is arriving in phases: so fa
   (`openai/gpt-oss-120b`) has worked; longer answers, the rate-limit path and repeated use have not been
   tried live.
 
+## Built: mobile web version (branch `mobile-web`)
+
+- Every page works from 320 px. A navigation drawer stands in for the sidebar and tabs at 1199 px and below.
+- On phones the editor offers view and light edits: arrange furniture, rename rooms, undo and save. Walls, doors
+  and windows are changed on a tablet or computer ([design.md](design.md#phones)).
+
 ## Preview only
 
 - Studio branding (`branding.html`): logo and three colours applied to a sample client entry page in the

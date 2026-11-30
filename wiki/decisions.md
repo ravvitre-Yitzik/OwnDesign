@@ -33,6 +33,21 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **Upstream's four Phase 2 migrations were applied as written** (decided 2026-11-26) to the project linked to the Supabase CLI, after a database review with no critical or high finding. The reviewer's suggested edits were not made, because they are upstream's files; they are in [open-items.md](open-items.md). Before applying, the owner checked in the dashboard that the project has no storage policies.
 - **The editor header overflow is accepted** (decided 2026-11-26): the "AI Advisor" tab makes the header overflow sideways by 38 px at about 900 px wide. The owner chose to record it as an open item and not to edit the shared stylesheet.
 - **Keep the `openai` Python package** as the client, pointed at Groq's OpenAI-compatible endpoint. Only the setting names changed (`GROQ_API_KEY`, `GROQ_MODEL`); no new dependency.
+
+- **Mobile web version: view and light edits in the editor on phones** (PRD §155 left this open). Phones can
+  arrange furniture, rename rooms, undo and save. Walls, doors and windows (drawing, moving, resizing, retyping) stay
+  on tablet and desktop ([design.md](design.md#phones)). Claude's reading of the decision, after the code review:
+  a room is not dragged on a phone either, because that moves its walls.
+- **Phone layouts are adapted from the existing Stitch screens**, with no new mobile screens in Stitch.
+- **Phone details, after reviewing screenshots:** the 3D walkthrough is offered on phones; the inspector sheet
+  reopens for each newly selected item; the phone notice appears once per browser session; the studio chip is
+  hidden below 360 px.
+- **Work for the mobile version goes through a fork.** The `mobile-web` branch is pushed to the user's own fork, with a pull request to the
+  original repository's `dev`. The user has no write access to the original.
+- **A separate Supabase project for this contributor's development and tests**, created with the CLI from the
+  migrations and `supabase/config.toml`. The backend suite deletes test accounts, so separate projects keep two developers'
+  runs apart.
+- **Working rules** in `CLAUDE.md`: plan first, Fable 5.2, three kinds of tests, security review at every stage, commit per finished piece of code, subagents for specialist work, memory in `wiki/`.
 - **Tests run in GitHub Actions**, the Supabase-backed ones included. The three Supabase values are kept as secrets of the GitHub environment `ci`; this is the one approved exception to "secrets only in git-ignored files".
 - **A separate Supabase secret key for CI**, created and entered by the user, so it can be revoked without breaking local work.
 - **The CI check reports only.** No branch protection for now.

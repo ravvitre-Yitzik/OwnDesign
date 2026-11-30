@@ -180,6 +180,17 @@ its secrets in a job that runs only on pushes to `dev` and `main`, and this bran
 secret-free pull-request job from importing the app at collection time. Not a substitute for upstream's own review
 of its code ([walkthrough review below](#review-of-the-3d-walkthrough-pull-request-14)).
 
+## Review of the mobile web version
+
+`security-review` was run 3 times on branch `mobile-web`: on 9e90834, on 89e0e14..321fd81 and on 2992a42. All 3 found nothing.
+
+Checked:
+- The drawer copies links with `cloneNode` and names with `textContent`. Every copied `href` is a fixed page plus an `encodeURIComponent` project id, so no `javascript:` URL can appear. Its proxy buttons only call the original button's handler.
+- No `innerHTML`, inline scripts or `on*` attributes were added, and `script-src 'self'` is unchanged.
+- sessionStorage holds only a notice flag.
+
+The phone limits on the editor (walls, openings, room moves) are about UX, not security: the backend still validates every saved plan.
+
 ## CI (GitHub Actions)
 
 Source: `.github/workflows/ci.yml`. The plan and the file were each reviewed by a security-reviewer agent, and

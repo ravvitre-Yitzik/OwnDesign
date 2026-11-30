@@ -133,6 +133,8 @@ def _download() -> bytes:
 
 def _private_cache() -> Path | None:
     """The cache folder, or None when it is not safely ours (then the model is only kept in memory)."""
+    if os.name != "posix":
+        return None
     try:
         CACHE_DIR.mkdir(mode=0o700, parents=True, exist_ok=True)
         info = os.lstat(CACHE_DIR)

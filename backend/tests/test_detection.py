@@ -55,13 +55,13 @@ def test_only_home_classes_with_catalog_types_from_the_editor():
     catalog = Path(__file__).resolve().parents[2] / "frontend" / "js" / "catalog.js"
     for item in CLASSES.values():
         if item.catalog_type:
-            assert f'type: "{item.catalog_type}"' in catalog.read_text()
+            assert f'type: "{item.catalog_type}"' in catalog.read_text(encoding="utf8")
     assert CLASSES[COUCH].label == "Sofa" and CLASSES[COUCH].catalog_type == "sofa"
     assert PERSON not in CLASSES
 
 
 def test_classes_match_the_database_check():
-    sql = (Path(__file__).resolve().parents[2] / "supabase" / "migrations" / "20261126120000_owned_items.sql").read_text()
+    sql = (Path(__file__).resolve().parents[2] / "supabase" / "migrations" / "20261126120001_owned_items.sql").read_text()
     for item in CLASSES.values():
         assert f"'{item.item_class}'" in sql
 
@@ -186,10 +186,14 @@ def test_session_is_built_from_the_checked_bytes(monkeypatch, fresh):
     monkeypatch.setattr(M, "_session", lambda model: seen.append(model) or FakeSession(boxes_for([]), logits_for([])))
     M.load_detector()
     assert seen == [data]  # bytes, never a path that could be swapped after the check
+    if M.os.name != "posix":
+        assert not (fresh / M.MODEL_OBJECT).exists()
+        return
     assert (fresh / M.MODEL_OBJECT).read_bytes() == data
     assert oct(fresh.stat().st_mode & 0o777) == "0o700"
 
 
+@pytest.mark.skipif(M.os.name != "posix", reason="private on-disk cache requires POSIX permissions")
 def test_cached_model_with_the_right_hash_is_not_downloaded_again(monkeypatch, fresh):
     data = b"pretend model"
     pin(monkeypatch, data)
@@ -199,6 +203,7 @@ def test_cached_model_with_the_right_hash_is_not_downloaded_again(monkeypatch, f
     assert M._model_bytes() == data
 
 
+@pytest.mark.skipif(M.os.name != "posix", reason="private on-disk cache requires POSIX permissions")
 def test_corrupted_cache_is_replaced(monkeypatch, fresh):
     good = b"good model"
     pin(monkeypatch, good)
@@ -210,6 +215,7 @@ def test_corrupted_cache_is_replaced(monkeypatch, fresh):
 
 
 @pytest.mark.parametrize("unsafe", ["open to others", "symlink"])
+@pytest.mark.skipif(M.os.name != "posix", reason="private on-disk cache requires POSIX permissions")
 def test_unsafe_cache_folder_is_not_used(monkeypatch, fresh, tmp_path, unsafe):
     data = b"pretend model"
     pin(monkeypatch, data)

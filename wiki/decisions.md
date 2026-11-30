@@ -96,3 +96,14 @@ Such lines are moved here and reworded when the pull request is merged.
 - **Invite history and address correction sit in the "Clients & invites" panel** (user, 2026-11-26), because invites belong to a studio and a project card exists only after acceptance. Project cards show a read-only line about the invite that brought the client in.
 - **Correcting an address cancels the original invite and creates a new one with a new link**, both kept in the history and linked by `replaced_by`. One database function does it in one transaction, so a retry returns the same new invite.
 - **History statuses show only what the system can verify.** "Client entered the project" needs a project opened by the account that accepted that invite.
+
+## Proposed in the plan export pull request (awaiting the owner)
+
+The contributor's choices for `specs/plan-export.md`; they become decisions only when the owner accepts them.
+
+- **The file is built on the server**, so the export is recorded only after it succeeded and the browser never sends geometry.
+- **Studio activity shows the exporter's role**, not a name or email, as for saved versions.
+- **A suspended studio can still export** (reading is allowed there).
+- **Room names in any Hebrew or Latin text**: font Heebo plus python-bidi (LGPL, used unmodified on the server only).
+- **Room areas as the editor computes them**, marked `~` with "Room areas are approximate" (Heebo has no `≈`).
+- **The paper size the user picked last is kept** while the editor stays open.

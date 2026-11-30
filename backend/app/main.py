@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.db import settings
 from app.responses import fail, ok
-from app.routes import advisor, consultant, design, projects, studios, layout_audit, project_messages, partition, tasks
+from app.routes import advisor, consultant, design, exports, projects, studios, layout_audit, project_messages, partition, tasks
 
 log = logging.getLogger(__name__)
 MAX_BODY_BYTES = 2_000_000  # a full 1000-item plan is well under this
@@ -31,6 +31,7 @@ app.include_router(layout_audit.router)
 app.include_router(project_messages.router)
 app.include_router(tasks.router)
 app.include_router(tasks.inbox_router)
+app.include_router(exports.router)
 
 
 class BodyLimit:
@@ -68,7 +69,7 @@ app.add_middleware(BodyLimit)
 
 @app.exception_handler(HTTPException)
 async def http_error(_: Request, error: HTTPException):
-    return JSONResponse(fail(str(error.detail)), status_code=error.status_code)
+    return JSONResponse(fail(str(error.detail)), status_code=error.status_code, headers=error.headers)
 
 
 @app.exception_handler(RequestValidationError)

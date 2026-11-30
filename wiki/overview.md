@@ -79,6 +79,11 @@ designer work on the same floor plan. AI assistance is arriving in phases: so fa
 - Favorites, a shopping list with colour, size and quantity, estimated totals, CSV export, PDF through print.
 - Draft / Approved status; the client approves. Everything is stored in the browser only.
 
+## Proposed: plan export
+
+In a pull request from a contributor (`../specs/plan-export.md`): a saved plan version downloaded from the editor
+as PDF or PNG (A4 or A3, labels, measurements, notices) or DXF for CAD, recorded in studio activity.
+
 ## Not built yet
 
 Saved advisor conversations and suggestions on the plan, renderings, budget, dossier,

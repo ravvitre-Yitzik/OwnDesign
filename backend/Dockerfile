@@ -14,6 +14,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.13.6 /uv /usr/local/bin/uv
 RUN uv sync --frozen --no-dev --no-cache
 
 COPY app ./app
+COPY models/yolov8n.onnx ./models/yolov8n.onnx
 
 RUN useradd --system --uid 10001 --no-create-home app
 USER app

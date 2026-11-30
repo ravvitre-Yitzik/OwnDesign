@@ -9,10 +9,12 @@ from types import SimpleNamespace
 import pytest
 
 from app.consultant_stream import parse_sse
-from app.main import app
 from app.routes.consultant import DAILY_MESSAGE_CAP, MAX_SESSIONS_PER_PROJECT_AND_USER, get_async_openai
-from tests.conftest import needs_supabase
+from tests.conftest import HAS_SUPABASE, needs_supabase
 from tests.test_geometry import VALID
+
+if HAS_SUPABASE:
+    from app.main import app
 
 pytestmark = needs_supabase
 

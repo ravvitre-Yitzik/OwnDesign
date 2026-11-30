@@ -9,5 +9,9 @@ COPY css /srv/css
 COPY img /srv/img
 COPY js /srv/js
 COPY vendor /srv/vendor
+COPY assets /srv/assets
+COPY villa /srv/villa
+COPY homeowner /srv/homeowner
+COPY samples /srv/samples
 
 # The base image's default command runs: caddy run --config /etc/caddy/Caddyfile --adapter caddyfile

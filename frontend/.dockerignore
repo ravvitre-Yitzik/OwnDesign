@@ -6,6 +6,10 @@
 !img
 !js
 !vendor
+!assets
+!villa
+!homeowner
+!samples
 !Caddyfile
 
 # Never in the image: the local config (git-ignored) and its template, and any dotfile.

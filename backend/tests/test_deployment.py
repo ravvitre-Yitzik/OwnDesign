@@ -19,7 +19,7 @@ import httpx
 import pytest
 
 from tests.conftest import needs_supabase, unique_email
-from tests.test_e2e import _place_sofa
+
 
 SITE = os.getenv("DEPLOY_FRONTEND_URL", "").rstrip("/")
 API = os.getenv("DEPLOY_API_URL", "").rstrip("/")
@@ -224,3 +224,11 @@ def test_guest_builds_a_plan_registers_and_it_persists(web, page, throwaway_emai
     assert latest["walls"] == first["walls"]
 
     assert problems == []
+
+
+def _place_sofa(page):
+    box = page.locator("#canvas").bounding_box()
+    page.keyboard.press("f")
+    page.locator("#catalog button[data-type=sofa]").click()
+    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+

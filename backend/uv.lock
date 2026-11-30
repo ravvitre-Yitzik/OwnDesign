@@ -1067,6 +1067,7 @@ dev = [
     { name = "pypdf" },
     { name = "pytest" },
     { name = "pytest-playwright" },
+    { name = "reportlab" },
 ]
 
 [package.metadata]
@@ -1094,6 +1095,7 @@ dev = [
     { name = "pypdf", specifier = ">=7.1.1" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-playwright", specifier = ">=0.10.0" },
+    { name = "reportlab", specifier = ">=5.1.0" },
 ]
 
 [[package]]

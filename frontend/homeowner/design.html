@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>בריף וחומרים · ATELIER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="group">
+      <a class="brand" href="projects.html">ATELIER</a>
+      <span class="chip studio" id="studio-brand" hidden></span>
+      <div class="crumb">
+        <span class="icon" aria-hidden="true">folder_open</span>
+        <strong id="crumb-name"></strong><span aria-hidden="true">•</span><span>בריף העיצוב</span>
+      </div>
+    </div>
+    <nav aria-label="חשבון">
+      <button id="sign-out" type="button">התנתקות</button>
+    </nav>
+  </header>
+
+  <main class="page design" id="design" hidden>
+    <nav class="project-nav" aria-label="פרויקט">
+      <a id="nav-projects" href="projects.html"><span class="icon" aria-hidden="true">arrow_forward</span>כל הפרויקטים</a>
+      <a id="nav-editor" href="editor.html"><span class="icon" aria-hidden="true">architecture</span>קנבס דו־ממדי</a>
+      <a id="nav-design" href="design.html" aria-current="page"><span class="icon" aria-hidden="true">palette</span>בריף וחומרים</a>
+      <a id="nav-consultant" href="consultant.html"><span class="icon" aria-hidden="true">forum</span>יועץ AI</a>
+      <a id="nav-budget" href="budget.html"><span class="icon" aria-hidden="true">receipt_long</span>תקציב</a>
+    </nav>
+
+    <header class="design-head">
+      <span class="label accent">בריף העיצוב</span>
+      <h1 id="project-name"></h1>
+      <p class="muted">ספרו לסטודיו איך אתם חיים ומה אתם אוהבים. שום דבר כאן לא משנה את תוכנית הקומה.</p>
+    </header>
+
+    <div class="tablist" role="tablist" aria-label="חלקי העיצוב">
+      <button type="button" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true">בריף</button>
+      <button type="button" role="tab" id="tab-finishes" aria-controls="panel-finishes" aria-selected="false" tabindex="-1">סגנונות וחומרים</button>
+      <button type="button" role="tab" id="tab-moodboard" aria-controls="panel-moodboard" aria-selected="false" tabindex="-1">לוח השראה</button>
+    </div>
+
+    <!-- Brief -->
+    <section role="tabpanel" id="panel-brief" aria-labelledby="tab-brief" tabindex="0">
+      <form id="brief-form" class="stack" novalidate>
+        <div class="card">
+          <fieldset>
+            <legend>סגנונות <span id="style-count" class="mono"></span></legend>
+            <p class="muted small">בחרו עד 5 סגנונות שאתם מרגישים איתם בבית.</p>
+            <div class="style-chips" id="brief-styles"></div>
+          </fieldset>
+        </div>
+
+        <div class="card">
+          <fieldset>
+            <legend>צבעים <span id="color-count" class="mono"></span></legend>
+            <p class="muted small">הוסיפו עד 8 צבעים שתרצו לראות בבית.</p>
+            <ul class="color-list" id="brief-colors" aria-label="צבעים שנבחרו"></ul>
+            <div class="row">
+              <label for="color-pick">בחירת צבע
+                <input type="color" id="color-pick" value="#bf542c">
+              </label>
+              <button type="button" id="color-add">הוספת צבע</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="card">
+          <fieldset>
+            <legend>תקציב</legend>
+            <div class="form-grid three">
+              <label for="budget-min">מינימום
+                <input id="budget-min" name="budget_min" type="number" inputmode="numeric" min="0" max="100000000" step="1">
+              </label>
+              <label for="budget-max">מקסימום
+                <input id="budget-max" name="budget_max" type="number" inputmode="numeric" min="0" max="100000000" step="1">
+              </label>
+              <label for="currency">מטבע
+                <select id="currency" name="currency">
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="ILS">ILS</option>
+                </select>
+              </label>
+            </div>
+            <p class="hint field-hint">טווח משוער לפרויקט כולו. אם עדיין לא ידוע, השאירו ריק.</p>
+          </fieldset>
+        </div>
+
+        <div class="card">
+          <fieldset>
+            <legend>בני הבית</legend>
+            <div class="form-grid three">
+              <label for="adults">מבוגרים
+                <input id="adults" name="adults" type="number" inputmode="numeric" min="0" max="20" step="1">
+              </label>
+              <label for="children">ילדים
+                <input id="children" name="children" type="number" inputmode="numeric" min="0" max="20" step="1">
+              </label>
+              <label class="check" for="pets">
+                <input id="pets" name="pets" type="checkbox">
+                יש חיות מחמד בבית
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="card">
+          <div class="form-grid">
+            <div class="stack-tight">
+              <label for="lifestyle">אורח חיים
+                <textarea id="lifestyle" name="lifestyle" maxlength="1000" rows="4" aria-describedby="lifestyle-hint"></textarea>
+              </label>
+              <p class="hint" id="lifestyle-hint">איך אתם משתמשים בבית: עבודה, בישול, אירוח, תחביבים.</p>
+            </div>
+            <div class="stack-tight">
+              <label for="needs">צרכים
+                <textarea id="needs" name="needs" maxlength="1000" rows="4" aria-describedby="needs-hint"></textarea>
+              </label>
+              <p class="hint" id="needs-hint">מה העיצוב חייב לתת: אחסון, שולחן עבודה, מיטה לאורחים.</p>
+            </div>
+            <div class="stack-tight">
+              <label for="constraints">מגבלות
+                <textarea id="constraints" name="constraints" maxlength="1000" rows="4" aria-describedby="constraints-hint"></textarea>
+              </label>
+              <p class="hint" id="constraints-hint">מה אי אפשר לשנות, אלרגיות, נגישות, תנאי שכירות.</p>
+            </div>
+            <div class="stack-tight">
+              <label for="existing-items">פריטים קיימים
+                <textarea id="existing-items" name="existing_items" maxlength="1000" rows="4" aria-describedby="existing-hint"></textarea>
+              </label>
+              <p class="hint" id="existing-hint">רהיטים או יצירות אמנות שנשארים אתכם, עם מידות משוערות.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="savebar">
+          <button class="primary" type="submit" id="brief-save"><span class="icon" aria-hidden="true">save</span>שמירת הבריף</button>
+          <p class="status" id="brief-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- Styles & materials -->
+    <section role="tabpanel" id="panel-finishes" aria-labelledby="tab-finishes" tabindex="0" hidden>
+      <div class="card inset" id="finishes-empty" hidden>
+        <h2>עדיין לא נשמרה תוכנית</h2>
+        <p class="muted">את החומרים בוחרים חדר אחר חדר, ולכן צריך קודם לשמור תוכנית קומה עם חדר אחד לפחות.</p>
+        <a class="button primary" id="finishes-editor-link" href="editor.html"><span class="icon" aria-hidden="true">architecture</span>פתיחת הקנבס הדו־ממדי</a>
+      </div>
+      <div id="finishes-body" class="stack" hidden>
+        <p class="muted">בחרו חומר אחד לכל משטח בכל חדר. מוצעים רק חומרים שמתאימים למשטח.</p>
+        <div id="finishes-rooms" class="stack"></div>
+        <div class="savebar">
+          <button class="primary" type="button" id="finishes-save"><span class="icon" aria-hidden="true">save</span>שמירת החומרים</button>
+          <p class="status" id="finishes-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moodboard -->
+    <section role="tabpanel" id="panel-moodboard" aria-labelledby="tab-moodboard" tabindex="0" hidden>
+      <div class="board-layout">
+        <div class="stack">
+          <section class="card" aria-labelledby="board-title">
+            <div class="row between">
+              <h2 id="board-title">הלוח שלכם <span id="board-count" class="mono muted small"></span></h2>
+            </div>
+            <p class="muted" id="board-empty" hidden>הלוח ריק. הוסיפו סגנונות, חומרים או תמונות שלכם מהרשימות בעמוד הזה.</p>
+            <ol class="board" id="board"></ol>
+            <div class="savebar">
+              <button class="primary" type="button" id="board-save"><span class="icon" aria-hidden="true">save</span>שמירת לוח ההשראה</button>
+              <p class="status" id="board-status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+
+        <div class="stack">
+          <section class="card" aria-labelledby="images-title">
+            <h2 id="images-title">התמונות שלכם <span id="asset-count" class="mono muted small"></span></h2>
+            <form id="upload-form" class="stack" novalidate>
+              <label for="upload-file">תמונה (JPEG, PNG או WebP, עד 5 מ״ב)
+                <input id="upload-file" name="file" type="file" class="file-native" accept="image/jpeg,image/png,image/webp">
+                <span class="file-face" aria-hidden="true"><span class="button">בחירת קובץ</span><span class="file-name">לא נבחר קובץ</span></span>
+              </label>
+              <div class="form-grid">
+                <label for="upload-kind">מה רואים בתמונה
+                  <select id="upload-kind" name="kind">
+                    <option value="inspiration">השראה</option>
+                    <option value="existing_item">פריט שכבר יש לי</option>
+                  </select>
+                </label>
+                <label for="upload-caption">כיתוב (לא חובה)
+                  <input id="upload-caption" name="caption" maxlength="200">
+                </label>
+              </div>
+              <div class="savebar">
+                <button type="submit" id="upload-send"><span class="icon" aria-hidden="true">upload</span>העלאת תמונה</button>
+                <p class="status" id="upload-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+            <p class="muted small" id="assets-empty" hidden>עדיין לא הועלו תמונות.</p>
+            <ul class="asset-grid" id="assets"></ul>
+          </section>
+
+          <section class="card" aria-labelledby="add-styles-title">
+            <h2 id="add-styles-title">הוספת סגנון</h2>
+            <div class="swatches" id="board-styles"></div>
+          </section>
+
+          <section class="card" aria-labelledby="add-materials-title">
+            <h2 id="add-materials-title">הוספת חומר</h2>
+            <div class="swatches" id="board-materials"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="vendor/supabase-js-2.119.1.umd.js"></script>
+  <script type="module" src="js/pages/design.js"></script>
+</body>
+</html>

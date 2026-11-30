@@ -24,6 +24,7 @@ Project memory for Atelier. Rules for maintaining it are in [`../CLAUDE.md`](../
 - [security.md](security.md): tenant isolation, review findings and what was fixed.
 - [deployment.md](deployment.md): the Railway project, its two environments and four services, variables by name, how to roll back.
 - [testing.md](testing.md): the test suites, how to run them, what they cover and what they do not.
+- [deployment.md](deployment.md): the Railway environments, services, variables and how to check a deployment.
 
 ## Design
 

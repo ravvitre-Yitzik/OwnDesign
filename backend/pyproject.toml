@@ -26,6 +26,7 @@ dev = [
     "pypdf>=7.1.1",
     "pytest>=9.2.0",
     "pytest-playwright>=0.10.0",
+    "reportlab>=5.1.0",
 ]
 
 [tool.pytest.ini_options]

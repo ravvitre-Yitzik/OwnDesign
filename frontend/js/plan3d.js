@@ -9,6 +9,11 @@ export const FURNITURE_HEIGHT = {
   "double-bed": 55, "single-bed": 55, wardrobe: 220, desk: 75,
   "kitchen-counter": 90, "kitchen-island": 90, sink: 90, stove: 90, fridge: 180,
   toilet: 45, bathtub: 55, shower: 10, vanity: 85,
+  "shoe-cabinet": 100, "entry-bench": 45, "wall-mirror": 100,
+  washer: 85, dryer: 85, "utility-cabinet": 190,
+  "swing-sofa": 180, "outdoor-sofa": 80, "outdoor-table": 75,
+  "dressing-table": 75, "side-table": 55, dishwasher: 85,
+  "oven-microwave": 145, "hob-hood": 160, "coffee-station": 120,
 };
 export const RADIUS = 20; // how close the walker's centre may get to a wall
 const STEP = 5; // smaller than RADIUS, so no step can jump over a wall

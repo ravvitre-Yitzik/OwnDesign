@@ -20,12 +20,18 @@ First E2E run needs `uv run playwright install chromium`. Integration and E2E te
 | `frontend/tests/plan.test.js` | unit | plan functions: add, move, remove, undo, rooms from the wizard |
 | `frontend/tests/studio.test.js` | unit, edge | dashboard metrics, activity sentences, project filter |
 | `frontend/tests/villa.test.js` | unit, edge | villa: every room reachable on foot, stairs, pool and fence, import map policy |
+| `backend/tests/test_tasks.py` | integration, edge | tasks: roles (only members create/delete, only the client completes), undo and reopen, ordering, isolation through the API and the Data API, inbox, input limits, malformed ids, double and concurrent completion, 200-task quota incl. parallel creates, suspended studio, database guards |
+| `frontend/tests/task-logic.test.js` | unit, edge | task split and order, role actions, form validation, open counts |
 | `frontend/tests/plan3d.test.js` | unit, edge | 3D wall boxes, doors, windows, overlapping walls, collision, sharp corners, oversized plans |
 | `backend/tests/test_cutouts.py` | integration, edge | detection on upload and its failures, cutouts by box and point, invalid prompts, cutouts of cutouts, access by strangers and suspended studios, daily cap, separate quotas, parallel cutouts at the quota edge, source deletion, data API denies `cutout_requests` (fake vision models) |
 | `backend/tests/test_vision.py` | unit, edge, real models | letterbox, NMS, YOLO decoding, image refusal (bombs, truncation, other formats, EXIF), mask to PNG; real detection and cutout when the models are present |
 | `backend/tests/test_fetch_models.py` | unit, edge | pinned hashes, skipped download, corrupt file replaced, hash mismatch and empty download refused, partial file removed |
 | `backend/tests/test_e2e_design.py` (2 cutout journeys) | end to end | cut with the mouse and keep it, reload; cut with the keyboard then Escape deletes the cutout and returns focus |
 | `frontend/tests/design-logic.test.js` (cutout cases) | unit, edge | box and tap mapping, piece under a point, request body refusals, failure copy |
+
+`test_e2e.py` also has the tasks journey: designer adds (empty title refused, markup stays text), client sees
+"Tasks (2 open)", completes with a note, reload, 390 px width; designer sees the note, reopens, deletes in two
+clicks; a stranger sees nothing.
 
 ## Required after every change
 
@@ -81,6 +87,10 @@ end (see CI), so the 3D step has not yet run on a Linux runner.
 reload; designer sees the client's data; client-side rejections, markup stays text; stranger and signed-out
 visitor; consultant page limits) passes together with `test_e2e.py` (9 browser tests in all). No chat message
 reaches OpenAI in the suite; the real call was checked by hand once.
+
+2026-11-26, client tasks, against the new `owndesign-dev` project ([architecture.md](architecture.md)): backend
+135 passed, 0 skipped, 0 failed (incl. all of `test_tasks.py` and 10 browser journeys); frontend 37 passed.
+Without `backend/.env`, `test_consultant.py` cannot be collected, because it imports the app at module level.
 
 ## Local setup notes
 

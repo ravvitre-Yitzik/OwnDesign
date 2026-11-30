@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.db import settings
 from app.responses import fail, ok
-from app.routes import consultant, design, projects, studios, layout_audit, project_messages, partition
+from app.routes import consultant, design, projects, studios, layout_audit, project_messages, partition, tasks
 
 log = logging.getLogger(__name__)
 MAX_BODY_BYTES = 2_000_000  # a full 1000-item plan is well under this
@@ -17,7 +17,7 @@ app = FastAPI(title="OwnDesign API", version="1")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[origin.strip() for origin in settings().allowed_origins.split(",") if origin.strip()],
-    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
 app.include_router(studios.router)
@@ -28,6 +28,8 @@ app.include_router(consultant.router)
 app.include_router(partition.router)
 app.include_router(layout_audit.router)
 app.include_router(project_messages.router)
+app.include_router(tasks.router)
+app.include_router(tasks.inbox_router)
 
 
 class BodyLimit:

@@ -38,6 +38,8 @@ run(async () => {
               { class: open.get(project.id) ? "button primary" : "button", href: `tasks.html?project=${project.id}`, "aria-label": `${tasksLabel(open.get(project.id))} for ${project.name}` },
               tasksLabel(open.get(project.id)),
             ),
+
+            h("a", { class: "button", href: `budget.html?project=${project.id}`, "aria-label": `Budget of ${project.name}` }, "Budget"),
           ),
         ),
       ),

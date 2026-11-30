@@ -1425,6 +1425,8 @@ run(async () => {
 
 $("#nav-catalog").href = `catalog.html${query}`;
 
+  $("#nav-budget").href = `budget.html${query}`;
+
   initTabs();
   initBrief();
   initFinishes();

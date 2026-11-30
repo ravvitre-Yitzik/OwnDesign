@@ -97,6 +97,8 @@ run(async () => {
 
 $("#nav-catalog").href = `catalog.html${query}`;
 
+  $("#nav-budget").href = `budget.html${query}`;
+
   if (versions.length) {
     const latest = await api(`${base}/versions/latest`);
     const rooms = latest.geometry.rooms.length;

@@ -143,6 +143,7 @@ line is rewritten on every colour-picker move; a chosen logo has no pixel-size l
 - **Retention and consent** for photos and accepted items follow the consultant item above.
 - **Only 14 COCO classes**; wardrobes, lamps, rugs and desks need fine-tuning.
 
+
 ## Later phases with a Stitch screen waiting
 
 Studio branding, project dossier and export, 3D renderings: designs are in
@@ -204,9 +205,14 @@ See [deployment](deployment.md).
 - Repository settings: allow-list the three actions and require pinning by hash.
 - Smaller review notes, not done: the guard step reads the secret values where a presence flag would do; a failed assertion can print a test account's email or part of a token; lint, type check and coverage are not in CI.
 
+## Accessibility
+
+- **Statement contact details.** The coordinator is named (Yonatan Zuari) but the email (`accessibility@example.com`) and phone (`000-000-0000`) in `frontend/accessibility.html` are invented and labelled as such on the page. Replace them before publishing.
+- **Legal review.** The statement follows Kol Zchut's summary; the text of the 2013 regulations was not read.
+- **Not done yet:** the dashboard's "no match" message is still un-hidden rather than announced through a live region, signed-in axe runs, axe on signed-in pages, a screen-reader pass.
+
 ## Smaller
 
-- Below 1200 px the sidebar is hidden, so the dashboard's in-page section links are not reachable there.
 - The wizard replaces an unsaved draft after a notice only; the portal's blank canvas asks first.
 - The dashboard lists every project of the studio on one page; there is no paging yet.
 - The dashboard's "no match" message is shown by un-hiding it, which some screen readers announce unreliably.
@@ -229,6 +235,7 @@ See [deployment](deployment.md).
 - `backend/tests/e2e_app.py` keeps the attempt count of each question in a module-level dict (`_attempts`), so re-running a journey against the same server would see its first-attempt failure only once. The journeys use unique questions today.
 - `backend/tests/e2e_app.py` builds one fake error with `httpx` and another with `httpx2`; harmless, and the other test modules do the same.
 - Test modules import error factories from each other (`tests/test_api.py` from `tests/test_advisor.py`). They could move to `tests/fake_llm.py`.
+
 - The coordinate limit is enforced in the editor only by clamping the view.
 - Two adjacent rooms from the wizard produce two overlapping walls.
 - Commit author address in the published history is the user's personal one (published by the user's choice).

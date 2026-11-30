@@ -23,6 +23,7 @@ First E2E run needs `uv run playwright install chromium`. Integration and E2E te
 | `backend/tests/test_coexist.py` | unit, edge | the advisor and the consultant side by side: each configured only by its own settings (the other's do not count), each client carries only its own key to its own host, the consultant's default model does not leak into the advisor, both routes exist |
 | `backend/tests/test_design.py`, `test_consultant.py`, `test_e2e_design.py`, `frontend/tests/design-logic.test.js` | upstream | Phase 2: brief, finishes, uploads, moodboard and the consultant (see the 2026-11-23 result below); they need upstream's four Phase 2 migrations applied |
 | `frontend/tests/plan.test.js` | unit | plan functions: add, move, remove, undo, rooms from the wizard |
+| `backend/tests/test_a11y.py` | accessibility | axe-core on every page, skip link, 320 px reflow, Hebrew statement links and the options widget (no Supabase needed) |
 | `frontend/tests/studio.test.js` | unit, edge | dashboard metrics, activity sentences, project filter |
 | `frontend/tests/villa.test.js` | unit, edge | villa: every room reachable on foot, stairs, pool and fence, import map policy |
 | `backend/tests/test_tasks.py` | integration, edge | tasks: roles (only members create/delete, only the client completes), undo and reopen, ordering, isolation through the API and the Data API, inbox, input limits, malformed ids, double and concurrent completion, 200-task quota incl. parallel creates, suspended studio, database guards |

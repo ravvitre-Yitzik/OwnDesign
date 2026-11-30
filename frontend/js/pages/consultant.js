@@ -116,6 +116,6 @@ $("#nav-catalog").href = `catalog.html${query}`;
     send();
   });
   refreshComposer();
-  $("#consult").hidden = false;
+  $("#main").hidden = false;
   $("#composer").scrollIntoView({ block: "nearest" });
 });

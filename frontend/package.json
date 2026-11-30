@@ -6,5 +6,8 @@
     "test": "node --test tests/*.test.js",
     "start": "python -m http.server 5500",
     "villa:assets": "node scripts/download-villa-assets.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
   }
 }

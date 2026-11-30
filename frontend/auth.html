@@ -11,8 +11,9 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to main content</a>
   <header class="appbar"><a class="brand" href="index.html">ATELIER</a></header>
-  <main class="page narrow">
+  <main class="page narrow" id="main" tabindex="-1">
     <h1 id="title">Sign in</h1>
     <p class="muted" id="subtitle"></p>
     <form id="auth-form" class="card stack">
@@ -50,5 +51,7 @@
   </main>
   <script src="vendor/supabase-js-2.119.1.umd.js"></script>
   <script type="module" src="js/pages/auth.js"></script>
+  <footer class="page-footer"><a lang="he" href="accessibility.html">הצהרת נגישות</a></footer>
+  <script type="module" src="js/a11y-widget.js"></script>
 </body>
 </html>

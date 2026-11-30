@@ -1437,5 +1437,5 @@ $("#nav-catalog").href = `catalog.html${query}`;
   renderAssets();
   renderStyleProfile();
   renderItems();
-  $("#design").hidden = false;
+  $("#main").hidden = false;
 });

@@ -25,9 +25,28 @@
       <label>Password
         <input name="password" type="password" required minlength="8" autocomplete="current-password">
       </label>
+      <label><input type="checkbox" id="show-password"> Show password</label>
       <button class="primary" id="submit">Sign in</button>
     </form>
-    <p><button class="link" id="switch" type="button"></button></p>
+    <p id="auth-actions">
+      <button class="link" id="switch" type="button"></button>
+      <a id="forgot-password" href="auth.html?mode=forgot">Forgot password?</a>
+    </p>
+    <form id="forgot-form" class="card stack" hidden>
+      <label>Email
+        <input name="email" type="email" required autocomplete="email">
+      </label>
+      <button class="primary">Send reset link</button>
+      <p class="muted" id="reset-status" role="status" hidden></p>
+    </form>
+    <form id="recovery-form" class="card stack" hidden>
+      <label>New password
+        <input name="password" type="password" minlength="8" required autocomplete="new-password">
+      </label>
+      <label><input type="checkbox" id="show-new-password"> Show password</label>
+      <button class="primary">Update password</button>
+    </form>
+    <p id="recovery-actions" hidden><a href="auth.html">Back to sign in</a></p>
   </main>
   <script src="vendor/supabase-js-2.119.1.umd.js"></script>
   <script type="module" src="js/pages/auth.js"></script>

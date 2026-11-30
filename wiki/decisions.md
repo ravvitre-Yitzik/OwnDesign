@@ -113,3 +113,9 @@ The contributor's choices for `specs/plan-export.md`; they become decisions only
 - **Room names in any Hebrew or Latin text**: font Heebo plus python-bidi (LGPL, used unmodified on the server only).
 - **Room areas as the editor computes them**, marked `~` with "Room areas are approximate" (Heebo has no `≈`).
 - **The paper size the user picked last is kept** while the editor stays open.
+
+- **Room scan with YOLOv8n in the backend (ONNX, CPU).** The user asked for YOLOv8. ONNX keeps PyTorch out of
+  production; the server keeps the existing upload checks in one place. Detections are only suggestions: the
+  person confirms each item before it is listed. Items are a structured table, not the brief's free-text field.
+- **Inspiration images will be characterised with YOLOv8 plus a colour palette** (user's choice, 2026-11-26),
+  after the room scan ships; no style name from the model.

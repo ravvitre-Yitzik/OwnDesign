@@ -99,6 +99,14 @@ moved to a browser using the graphics card and passed on its own. The full suite
 again alone). A one-off run with the real model on a recorded walker traced the path to within 2 % of where it was
 drawn; the screenshots in `design/walk/` come from that run.
 
+2026-11-26, room scan (branch `feature/room-scan`): `test_vision.py` 35 passed (real model on
+`tests/fixtures/room.jpg`, a CC0 photo, plus decoding, post-processing, colour, slots and checksum edges);
+frontend 40 passed (new `frontend/tests/room-logic.test.js`). **Not run yet:** `test_room_items.py` (scan and
+item API, validation, isolation, Data API denial, quota race, suspended studio, consultant context; fake
+detector) and the three new browser journeys in `test_e2e_design.py` (real model), because the local
+`backend/.env` keys are empty and the `room_items` migration is not applied to the dev project. With empty keys
+the integration modules error at fixture setup instead of skipping.
+
 2026-11-26, after merging pull requests #9, #8 and #14: backend 100 passed (9 browser tests; the guest journey
 
 2026-11-27 (`feat/advisor-on-upstream`, merge `27cdc3f`, upstream's PRs #8, #9 and #14 and its CI file merged in; no new migrations): full backend `222 passed` as is and `222 passed` with `ALLOWED_ORIGINS` set; browser journeys of both files alone `20 passed`; frontend `76 passed` (50 before, plus upstream's `plan3d` and `branding` tests); pull-request simulation in a clean worktree (no `.env`, no `config.js`): backend `99 passed, 123 skipped`, frontend `76 passed`. None failed. Baseline on `7bc6c99` before the merge: backend `222 passed` as is, frontend `50 passed`, both browser files `20 passed`; with `ALLOWED_ORIGINS` set the full backend failed 2 tests once (one was `test_e2e.py::test_designer_opens_studio_invites_and_revises_client_plan`; the other name was not kept) and passed in two reruns, so it is an intermittent failure not yet explained ([open-items.md](open-items.md)). The editor header overflow was measured again after the merge: designer 81 px at 768 px; client 170 px at 768 px and 38 px at 900 px, unchanged by upstream's "3D walkthrough" button.

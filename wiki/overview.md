@@ -89,6 +89,13 @@ as PDF or PNG (A4 or A3, labels, measurements, notices) or DXF for CAD, recorded
 - The client films a daily route; YOLOv8 in the browser traces it over a still of the room. Client and
   designer pin notes on it. The video stays on the device ([walk-paths.md](walk-paths.md)).
 
+## Built: room scan (branch `feature/room-scan`, not merged yet)
+
+- "In the room" tab on `design.html`: take or choose a photo, YOLOv8 finds furniture and objects, each gets a
+  name, category, colour and position; the person checks the list and adds what is right. Items can also be
+  added by hand, edited and deleted, grouped by room, and the consultant sees them
+  ([architecture.md](architecture.md#room-scan-and-item-list)).
+
 ## Not built yet
 
 Saved advisor conversations and suggestions on the plan, renderings, budget, dossier,

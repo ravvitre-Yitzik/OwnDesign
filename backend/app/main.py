@@ -7,11 +7,11 @@ from fastapi.responses import JSONResponse
 
 from app.db import settings
 from app.responses import fail, ok
-from app.routes import advisor, consultant, design, exports, projects, studios, layout_audit, project_messages, partition, tasks, walk
+from app.routes import advisor, consultant, design, exports, projects, studios, layout_audit, project_messages, partition, tasks, walk, room
 
 log = logging.getLogger(__name__)
 MAX_BODY_BYTES = 2_000_000  # a full 1000-item plan is well under this
-MAX_UPLOAD_BODY_BYTES = 6_000_000  # a 5 MB image plus multipart overhead; only POST .../assets
+MAX_UPLOAD_BODY_BYTES = 6_000_000  # a 5 MB image plus multipart overhead; only POST .../assets and .../scans
 
 app = FastAPI(title="OwnDesign API", version="1")
 app.add_middleware(
@@ -34,6 +34,8 @@ app.include_router(tasks.inbox_router)
 app.include_router(exports.router)
 app.include_router(walk.router)
 
+app.include_router(room.router)
+
 
 class BodyLimit:
     """Stops reading a request body once it passes MAX_BODY_BYTES.
@@ -50,7 +52,7 @@ class BodyLimit:
         if scope["type"] != "http":
             return await self.inner(scope, receive, send)
         received = 0
-        is_upload = scope["method"] == "POST" and scope["path"].endswith("/assets")
+        is_upload = scope["method"] == "POST" and scope["path"].endswith(("/assets", "/scans"))
         limit = MAX_UPLOAD_BODY_BYTES if is_upload else MAX_BODY_BYTES
 
         async def capped_receive():

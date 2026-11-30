@@ -9,6 +9,7 @@ import hashlib
 import io
 import logging
 import threading
+import time
 from functools import lru_cache
 from pathlib import Path
 
@@ -34,6 +35,8 @@ BUSY_SECONDS = 1  # a caller waits this long for a slot, then gets 503 (keeps th
 log = logging.getLogger(__name__)
 _slots = threading.BoundedSemaphore(MAX_PARALLEL)
 _load_lock = threading.Lock()
+LOAD_RETRY_SECONDS = 60
+_failed_at = 0.0  # when loading the model last failed (time.monotonic), 0 when it has not
 
 CATEGORIES = ROOM_ITEM_CATEGORIES
 
@@ -178,8 +181,36 @@ def dominant_color(img: Image.Image, box: list[float]) -> tuple[str, str]:
     palette = quantized.getpalette() or []
     _, index = max(quantized.getcolors())
     rgb = tuple(palette[index * 3 : index * 3 + 3])
-    name = min(PALETTE, key=lambda n: sum((a - b) ** 2 for a, b in zip(rgb, PALETTE[n])))
-    return "#{:02x}{:02x}{:02x}".format(*rgb), name
+    return _hex(rgb), _nearest_name(rgb)
+
+
+def _hex(rgb) -> str:
+    return "#{:02x}{:02x}{:02x}".format(*rgb)
+
+
+def _nearest_name(rgb) -> str:
+    return min(PALETTE, key=lambda n: sum((a - b) ** 2 for a, b in zip(rgb, PALETTE[n])))
+
+
+def palette(img: Image.Image, colours: int = 5) -> list[dict]:
+    """The image's main colours with their share of it, largest first. Shares are rounded and add up to 1."""
+    small = img.copy()
+    small.thumbnail((96, 96))
+    quantized = small.quantize(colors=colours)
+    entries = quantized.getpalette() or []
+    counts = sorted(quantized.getcolors() or [], reverse=True)
+    total = sum(count for count, _ in counts)
+    by_name: dict[str, dict] = {}  # shades with one name (e.g. edges blurred by resizing) count as one colour
+    for count, index in counts:  # largest first, so the first shade of a name represents it
+        rgb = tuple(entries[index * 3 : index * 3 + 3])
+        name = _nearest_name(rgb)
+        entry = by_name.setdefault(name, {"hex": _hex(rgb), "name": name, "count": 0})
+        entry["count"] += count
+    merged = sorted(by_name.values(), key=lambda c: -c["count"])
+    result = [{"hex": c["hex"], "name": c["name"], "share": round(c["count"] / total, 2)} for c in merged]
+    result = [c for c in result if c["share"] > 0] or result[:1]
+    result[0]["share"] = round(result[0]["share"] + 1 - sum(c["share"] for c in result), 2)  # rounding remainder
+    return result
 
 
 def characterise(img: Image.Image, detections: list[dict]) -> list[dict]:
@@ -234,15 +265,35 @@ def load_detector() -> Detector:
         return _load()
 
 
-def get_detector() -> Detector:
-    """A FastAPI dependency, so tests can replace the model with a fake. A missing or altered model is a 503."""
-    from fastapi import HTTPException
-
+def get_detector() -> Detector | None:
+    """A FastAPI dependency, so tests can replace the model with a fake. None when the model is missing or altered:
+    a scan then answers 503, and an image upload still succeeds without an analysis."""
+    global _failed_at
+    if _failed_at and time.monotonic() - _failed_at < LOAD_RETRY_SECONDS:
+        return None  # do not re-read and re-hash the model on every request while it is broken
     try:
-        return load_detector()
+        detector = load_detector()
     except (OSError, RuntimeError):
-        log.exception("The room scan model could not be loaded")
-        raise HTTPException(503, "The room scanner is not available right now.") from None
+        log.exception("The image model could not be loaded; retrying in %s s", LOAD_RETRY_SECONDS)
+        _failed_at = time.monotonic()
+        return None
+    _failed_at = 0.0
+    return detector
+
+
+def analyse(data: bytes, detector) -> dict:
+    """An inspiration image: what is in it and its colours. Same slot as a scan."""
+    if not _slots.acquire(timeout=BUSY_SECONDS):
+        raise DetectorBusy("the image analyser is busy")
+    try:
+        img = decode_image(data)
+        found = detector.detect(img)
+        return {
+            "objects": [{"label": f["label"], "category": f["category"], "confidence": f["confidence"]} for f in found],
+            "palette": palette(img),
+        }
+    finally:
+        _slots.release()
 
 
 def scan(data: bytes, detector) -> list[dict]:

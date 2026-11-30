@@ -22,12 +22,15 @@ MAX_PROJECTS_PER_CLIENT = 20
 MAX_VERSIONS_PER_PROJECT = 500
 
 
-def _project_or_404(user: CurrentUser, project_id: UUID) -> dict:
+def _project_or_404(user: CurrentUser, project_id: UUID, *, allow_shared_plan: bool = False) -> dict:
     # RLS-scoped read: a project the caller may not see is indistinguishable from a missing one.
     rows = user.db.table("projects").select(PROJECT_COLUMNS).eq("id", str(project_id)).execute().data
     if not rows:
         raise HTTPException(404, "Project not found")
-    return rows[0]
+    project = rows[0]
+    if not allow_shared_plan and project["client_user_id"] != user.id and not user.role_in(project["studio_id"]):
+        raise HTTPException(403, "Project owner or studio membership required")
+    return project
 
 
 @router.get("")
@@ -113,14 +116,14 @@ def create_project(body: ProjectCreate, user: CurrentUser = Depends(current_user
 
 @router.get("/{project_id}")
 def get_project(project_id: UUID, user: CurrentUser = Depends(current_user)):
-    project = _project_or_404(user, project_id)
+    project = _project_or_404(user, project_id, allow_shared_plan=True)
     role = "designer" if user.role_in(project["studio_id"]) else "client"
     return ok({**project, "my_role": role, "access": project_access(user, project)})
 
 
 @router.get("/{project_id}/versions")
 def list_versions(project_id: UUID, user: CurrentUser = Depends(current_user)):
-    _project_or_404(user, project_id)
+    _project_or_404(user, project_id, allow_shared_plan=True)
     rows = (
         user.db.table("plan_versions")
         .select(VERSION_SUMMARY)
@@ -146,7 +149,7 @@ def get_version(project_id: UUID, version: UUID | Literal["latest"], user: Curre
 def compare_versions(project_id: UUID, body: CompareBody, user: CurrentUser = Depends(current_user)):
     """Read-only diff of two saved versions of one project. Both are read through RLS, so a version of a project
     the caller cannot see is simply not found. Nothing is written."""
-    _project_or_404(user, project_id)
+    _project_or_404(user, project_id, allow_shared_plan=True)
     a, b = str(body.version_a_id), str(body.version_b_id)
     if a == b:
         raise HTTPException(422, "Choose two different versions to compare")
@@ -164,7 +167,7 @@ def compare_versions(project_id: UUID, body: CompareBody, user: CurrentUser = De
 
 @router.post("/{project_id}/versions", status_code=201)
 def create_version(project_id: UUID, body: VersionCreate, user: CurrentUser = Depends(current_user)):
-    project = _project_or_404(user, project_id)
+    project = _project_or_404(user, project_id, allow_shared_plan=True)
     if project_access(user, project) != "save":
         raise HTTPException(403, "This project is shared for viewing only")
     if project["studio"] is not None and project["studio"]["status"] != "active":

@@ -3,7 +3,7 @@
 Source: `Interior_Design_AI_PRD_EN.md`, `README.md`.
 
 A multi-tenant web platform where an interior design studio invites clients, and the client and
-designer work on the same floor plan. AI assistance comes in later phases.
+designer work on the same floor plan. AI assistance is arriving in phases: so far the consultant (saved chat) and the advisor (streaming).
 
 ## Built: Phase 1
 
@@ -39,6 +39,14 @@ designer work on the same floor plan. AI assistance comes in later phases.
   sees the note, can reopen or delete. The projects list shows how many tasks are open per project.
   Built on the local branch `client-tasks`.
 
+## Built: AI advisor (streaming, Groq)
+
+- A second AI feature next to the consultant. A client asks questions about their own saved project on
+  `advisor.html` and the reply is written on screen as it is generated (SSE), through Groq's free tier.
+  Nothing is saved. Details and limits: [advisor.md](advisor.md). One live call to Groq
+  (`openai/gpt-oss-120b`) has worked; longer answers, the rate-limit path and repeated use have not been
+  tried live.
+
 ## Preview only
 
 - Studio branding (`branding.html`): logo and three colours applied to a sample client entry page in the
@@ -67,7 +75,7 @@ designer work on the same floor plan. AI assistance comes in later phases.
 
 ## Not built yet
 
-Renderings, budget, dossier,
+Saved advisor conversations and suggestions on the plan, renderings, budget, dossier,
 task deadlines and notifications, saved and applied studio branding, invitation emails, per-project team permissions, a production database (see [deployment.md](deployment.md)),
 rate limiting, subscriptions and credits.
 

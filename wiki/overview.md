@@ -101,6 +101,10 @@ as PDF or PNG (A4 or A3, labels, measurements, notices) or DXF for CAD, recorded
 - Each inspiration image is analysed with YOLOv8 and a colour palette. The Moodboard tab shows a "Style profile":
   the colours the images share, the kinds of furniture that keep appearing, and a button that adds the palette to
   the brief's colours ([architecture.md](architecture.md#inspiration-analysis-and-style-profile)).
+## Proposed: item detection
+
+In a contributor's pull request (`../specs/item-detection.md`): the client photographs furniture they own, the
+server recognises it, and the items the client keeps go to the brief and to "My items" in the editor palette.
 
 ## Not built yet
 

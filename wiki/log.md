@@ -883,3 +883,15 @@ Unit 47 passed, frontend 93 passed, CI-like run 69 passed / 138 skipped. Integra
 
 ## [2026-11-26] docs | Inspiration analysis sent as pull request #32
 Pull request #32 to `dev` of the upstream repository, stacked on #30 (merge #30 first, then apply both migrations).
+## [2026-11-26] build | Item detection (contributor's branch)
+Model RF-DETR Small int8 through ONNX Runtime; `owned_items`, the `models` bucket and `append_existing_items`;
+detect and owned-items endpoints; detection dialog and "My items" on the brief page; "My items" in the editor palette;
+publish script for the model. Supabase's 50 MB file limit led to the int8 model (39 MB). Pages:
+[architecture](architecture.md), [decisions](decisions.md), [overview](overview.md).
+
+## [2026-11-26] security | Review of item detection
+Security, database and code reviews by agents; fixes for the model load, the brief overwrite, service-role updates,
+the isolation test, stale dialog answers and error messages. Pages: [security](security.md), [open-items](open-items.md).
+
+## [2026-11-26] test | Item detection verified
+Backend 163 passed, frontend 61 passed, locally with the real model. Pages: [testing](testing.md).

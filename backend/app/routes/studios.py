@@ -16,7 +16,7 @@ router = APIRouter(prefix="/v1")
 
 Slug = Path(pattern=r"^[a-z0-9-]{3,60}$")
 Token = Path(pattern=r"^[A-Za-z0-9_-]{20,64}$")
-ACTIVITY_METADATA = ("version_no", "author_role", "format", "actor_role")  # the only audit metadata the dashboard is given
+ACTIVITY_METADATA = ("version_no", "author_role", "format", "actor_role", "count")  # the only audit metadata the dashboard is given
 EMAILS_PER_DAY = 20  # per studio: keeps a compromised designer account from using us to spam
 INVITE_DAYS = 14
 RESEND_GUARD = timedelta(seconds=60)  # a double click must not send the same email twice

@@ -181,6 +181,13 @@ before a save), `frontend/tests/export-logic.test.js`. Not done: opening the DXF
 Known flaky, not caused by export: `test_e2e_design.py::test_designer_sees_the_clients_brief_materials_and_moodboard`
 fails about one run in two with "Element is not attached to the DOM" (4 of 6 on a clean `dev` checkout).
 `test_e2e_export.py::test_no_export_button_before_anything_is_saved` failed once in seven full runs under load.
+2026-11-26, item detection (branch `item-detection`): backend 163 passed, frontend 61 passed, locally, with the
+real model in the local `models` bucket. New files: `backend/tests/test_detection.py` (image loading, pre- and
+post-processing, model download and cache checks, the real model on `design/stitch/render-concept-a.jpg` when it is
+cached), `test_detection_api.py` (each role, access refused by project/photo pairing and across studios, Data API
+isolation and no user writes, brief append and limit, items removed when the brief refuses, older brief schema,
+suspended studio, 429, failures), `test_e2e_detection.py` (3 journeys with the real model; skipped when the model is
+not in the bucket, so in CI), `frontend/tests/detection-logic.test.js`.
 
 ## Local setup notes
 
@@ -203,5 +210,11 @@ many projects. Code outside `backend/` and `frontend/` is not run by CI.
 - A run of the backend suite deletes its own `*@owndesign-test.example.com` accounts and their studios,
   plus any older than six hours. Accounts created by hand with that domain are removed only when they are
   that old, so do not check pages by hand with them for longer than that.
+- Item detection needs the model in the `models` bucket of the Supabase project in `backend/.env`:
+  `cd backend && uv run python -m scripts.publish_model --file rfdetr-small-int8.onnx` (see the script's docstring).
+  Without it the detection journeys are skipped and the endpoint answers 503.
+
+- Every run of the backend suite deletes all `*@owndesign-test.example.com` accounts and their studios.
+  Do not run it while someone is checking pages by hand with such accounts.
 - Playwright matches accessible names by substring. A second link containing "Start designing" or a
   second heading containing the studio name breaks the journeys.

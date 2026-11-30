@@ -122,3 +122,13 @@ The contributor's choices for `specs/plan-export.md`; they become decisions only
 - **Inspiration analysis in the upload request**, best effort. Simpler than a job queue; the cost is about 0.2 s
   per upload and a shared 2-slot limit with room scans. An image left without an analysis gets an "Analyse"
   button.
+
+## Proposed in the item detection pull requests (awaiting the owner)
+
+From `specs/item-detection.md`, section 13; they become decisions only when the owner accepts them.
+
+- **RF-DETR Small (Apache 2.0) instead of YOLOv8**, whose AGPL-3.0 licence would require releasing the whole system or buying a licence.
+- **int8 ONNX file in a private Supabase bucket, pinned by SHA-256.** The full file (123 MB) passes both GitHub's and Supabase's per-file limits; int8 is 39 MB and finds the same items.
+- **Detection runs in the request**, about 0.1 s per image locally, with the plan-export concurrency limits.
+- **Only accepted items are stored**; they go to the brief and to "My items" in the editor palette, never onto the plan by themselves.
+- **Confidence threshold 0.4**, "Not sure" below 0.6.

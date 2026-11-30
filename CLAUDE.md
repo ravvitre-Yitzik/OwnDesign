@@ -37,7 +37,7 @@ Talk to the user in Hebrew. Code, UI text, docs and commit messages are in Engli
 Planning runs on **Opus 5.5** (`claude-opus-5-5`); execution runs on **Sonnet 5.5** (`claude-sonnet-5-5`).
 
 - Main session: `opusplan` in `.claude/settings.json` (Opus in plan mode, Sonnet when executing).
-- Subagents: pass `model: "opus"` for planning work (e.g. `Plan`) and `model: "sonnet"` for
+- Subagents: pass `model: "opus"` for planning or review work (e.g. `Plan`) and `model: "sonnet"` for
   execution work, even when the agent's own definition names another model.
 
 ## Subagents

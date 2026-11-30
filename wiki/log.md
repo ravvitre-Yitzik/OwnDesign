@@ -735,3 +735,61 @@ The skill's own diff is against `origin/main`, which would hold all of upstream'
 diffs of the resolution and the cleanly merged code. No finding at confidence 8 or above, so there was nothing to
 filter. A short static pass (about 20 seconds, five tool calls). No `.env` file was opened. Pages:
 [security](security.md).
+
+## [2026-11-26] build | Invite links are emailed to the client
+Creating an invite emails the personal link through the Resend HTTP API (`backend/app/mailer.py`), on the
+existing httpx client. Off unless `RESEND_API_KEY`, `EMAIL_FROM` and `APP_URL` are set; the link is built from
+`APP_URL`, never from the request. At most 20 emails per studio a day. A failed send never fails the invite: the
+dashboard copies the link instead. Commit `4ce5db5`. Pages: [architecture](architecture.md), [security](security.md).
+
+## [2026-11-26] design | Invite email as an invitation card
+Branded HTML email (`backend/app/invite_email.html`): hero photo with the logo mark baked in
+(`frontend/img/email-hero.jpg`, from `interior-concept.jpg` and the new `logo-mark.svg`), tagline "Your space,
+your style. Let's design it together.", three steps, full-width button. Tables and inline styles only, for Gmail
+and Outlook. Checked at 680 and 375 px with very long names. Commits `5bd9b63`, `3447205`, `72d9c61`.
+
+## [2026-11-26] decision | Who may enter through an invite
+The user decided: only the invited client, proven by a confirmed email address; client projects need an accepted
+invite; invites expire after 14 days; a resend carries the same link; designers can cancel a pending invite.
+Pages: [decisions](decisions.md).
+
+## [2026-11-26] build | Invite identity, expiry, resend and cancel
+Migration `20261126100000_invite_lifecycle.sql`; `accept_invite` checks the confirmed address from Supabase Auth;
+`create_project` requires an accepted invite or membership; new resend and cancel endpoints; one open invite per
+address; 60 s double-send guard; dashboard buttons. Commit `41da67a`. Pages: [architecture](architecture.md),
+[security](security.md), [open-items](open-items.md), [overview](overview.md).
+
+## [2026-11-26] security | Review of the invite email and invite access changes
+`security-review` on the branch, then a focused pass over every access decision of commit `41da67a`. No critical
+or high finding. Recorded: email confirmation is off on the dev settings, so the identity check is only real once
+it is on; invite email text comes from user-controlled names. Pages: [security](security.md),
+[open-items](open-items.md).
+
+## [2026-11-26] test | Invites verified on a fresh test project
+New Supabase project for tests (all 7 migrations applied). Backend 122 passed (9 browser journeys included),
+frontend 33 passed. New: `backend/tests/test_invites.py` (11), `test_invite_email.py`. Pages: [testing](testing.md).
+
+## [2026-11-26] decision | Invite history lives in the Clients & invites panel
+Invites belong to a studio, not a project, and a project card exists only after the client accepted. The user
+chose: full history and the address correction in the dashboard's "Clients & invites" panel; each project card
+shows a read-only line naming the invite that brought its client in. Pages: [decisions](decisions.md).
+
+## [2026-11-26] build | Invite history and correct-address-and-resend
+Migration `20261126110000_invite_delivery_and_correction.sql` (send status per invite, `replaced_by`, function
+`correct_invite` in one transaction). `POST .../invites/{id}/correct`; every send recorded and claimed first so a
+double click or parallel request sends once; history includes cancelled and replaced invites; `EMAIL_REDIRECT_TO`
+for dev. The history is a list, not a table: the panel is a narrow column at every width and a table cut its
+buttons off (seen on screenshots at 1280 and 390 px). Commit `a592b7f`. Pages: [architecture](architecture.md),
+[security](security.md), [open-items](open-items.md).
+
+## [2026-11-26] security | Review of invite history and correction
+No critical or high finding. `correct_invite` is `security definer`; a test proves anonymous and signed-in callers
+cannot run it through the Data API (commit `6e59891`). Pages: [security](security.md).
+
+## [2026-11-26] docs | PR overview for the reviewer
+`docs/pr-overview.html`: a self-contained Hebrew (RTL) page that explains every change in the PR, how to see and
+test it, the real test results and what still needs checking. Sample data only.
+
+## [2026-11-26] test | History and correction verified
+Backend 131 passed (9 browser journeys included), frontend 37 passed, on the dev test project. Pages:
+[testing](testing.md).

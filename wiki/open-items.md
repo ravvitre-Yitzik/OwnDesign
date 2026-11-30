@@ -5,7 +5,6 @@ Remove an item when it is resolved and note the resolution in [log.md](log.md).
 ## Needs a product decision
 
 - **Deleting a client account** also deletes their projects, including versions a designer saved. The PRD leaves retention open.
-- **Invites** never expire and are not bound to the invited email address.
 - **Product name.** "ATELIER" comes from Stitch; the PRD says undecided.
 - **PRD 9.1 and Groq.** Groq's free tier is not a paid API, so the advisor fits "no paid third-party API integrations". It is still a hosted third-party service, while the PRD (9.5) prefers open-source or self-hosted AI. If the free tier is outgrown, a paid plan would conflict with 9.1 again; that needs a decision then.
 - **Advisor conversations.** Whether they may be kept, for how long, and consent for AI processing before launch (PRD 5.4 and section 9). Today nothing is kept.
@@ -100,7 +99,6 @@ consultant screen is built twice, as the advisor ([advisor.md](advisor.md)) and 
 
 ## Before production
 
-- Turn email confirmation on and configure SMTP. While it is off, someone can register with another person's address and it is shown to the designer as the client's email.
 - `connect-src` in the content security policy, per environment. The static host now sends headers
   (`frontend/Caddyfile`), so it can go there with the API and Supabase origins from the service variables.
 
@@ -111,8 +109,11 @@ consultant screen is built twice, as the advisor ([advisor.md](advisor.md)) and 
 - Groq's free-tier limits are per organisation, so one user's heavy use can make the advisor answer "busy" to everyone. The numbers for the chosen model are not recorded here; read them from the console's limits page.
 - If Groq ever reports a rate limit as an error event inside an open stream (not seen; unknown whether it does), the client gets the generic failure message instead of the "busy" one, because the SDK raises a plain `APIError` for it. Decide after the live check whether to read the event's error code.
 - A question that Groq refuses with 429 still counts against the user's 50 a day, because the `advisor.asked` row is written before the stream opens.
+
+- **Turn email confirmation on and configure SMTP (Resend: `smtp.resend.com`).** The invite identity check depends on it: while confirmation is off, Supabase marks every new address as confirmed, so someone can register with the invited client's address and accept the invite. `supabase/config.toml` still holds the dev value.
+- Rate limiting on the API.
 - `connect-src` in the content security policy, per environment.
-- Railway deployment files and environments.
+- Railway deployment files and environments. Each environment needs its own Supabase project, `RESEND_API_KEY`, `EMAIL_FROM` and `APP_URL`; dev must not be able to email real clients (a test sender, or a Resend key limited to approved recipients).
 - Sign-out does not invalidate an already issued token before it expires.
 
 ## Deployment
@@ -165,3 +166,7 @@ See [deployment](deployment.md).
 - The coordinate limit is enforced in the editor only by clamping the view.
 - Two adjacent rooms from the wizard produce two overlapping walls.
 - Commit author address in the published history is the user's personal one (published by the user's choice).
+- Clients who joined through the studio link before 2026-11-26 keep their projects but need a personal invite to start a new one.
+- Invite email text includes the studio and client names, which users choose. They are escaped, but a phishing-style studio name would still reach the client from our sender. Consider a subject without the studio name, or reviewing studio names.
+- The email hero image (`frontend/img/email-hero.jpg`) bakes in the logo; regenerate it if the logo or photo changes.
+- `EMAIL_REDIRECT_TO` must be empty in production (Railway): when set, every invite link goes to that one inbox.

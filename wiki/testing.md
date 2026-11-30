@@ -106,6 +106,23 @@ now also walks in 3D), frontend 57 passed, locally. On GitHub: `frontend` green,
 end (see CI), so the 3D step has not yet run on a Linux runner.
 
 2026-11-23 (upstream, before the advisor was merged in): backend 94 passed (incl. 3 browser journeys), frontend 31 passed. New files:
+
+2026-11-26 (history and correction): backend 131 passed, frontend 37 passed. `test_invites.py` grew to 19 tests
+(correction kills the old link and keeps both in history, 5 parallel corrections give one invite and one email,
+failed send recorded and retried with the same token, only open invites, reuse of an open invite, membership and
+malformed input, direct calls to `correct_invite` refused). The designer journey corrects an address in the dialog
+and checks both links in fresh browser contexts. Screens checked at 1280 and 390 px.
+
+Earlier the same day,
+2026-11-26: backend 122 passed (9 browser journeys included), frontend 33 passed, on a fresh Supabase test
+project. New: `backend/tests/test_invites.py` (who may accept, forwards, letter case, unconfirmed address,
+expiry and renewal, one open invite per address with 5 parallel requests, cancel rules, double-send guard,
+project gate) and `test_invite_email.py` (message escaping, header injection, Resend failures, daily cap). The
+`admit` fixture in `conftest.py` gives a test client an accepted invite. The real Resend call was not made: no
+key yet.
+
+Earlier,
+2026-11-23: backend 94 passed (incl. 3 browser journeys), frontend 31 passed. New files:
 `backend/tests/test_design.py` (brief, finishes, uploads, moodboard, isolation, quota, suspended studio) and
 `test_consultant.py` (fake OpenAI client: context, privacy, cap, failure, injection, tag escaping);
 `frontend/tests/design-logic.test.js`. `backend/tests/test_e2e_design.py` (6 browser tests: client journey for brief, finishes and moodboard with

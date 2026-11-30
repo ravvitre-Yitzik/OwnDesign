@@ -88,3 +88,22 @@ def make_user(admin):
             admin.table("studios").delete().in_("id", [row["studio_id"] for row in owned]).execute()
     for user_id in user_ids:
         admin.auth.admin.delete_user(user_id)
+
+
+@pytest.fixture(scope="session")
+def admit(admin):
+    """Marks a user as an invited client of a studio, as accepting a personal invite does."""
+
+    def admit_(studio_id: str, user) -> None:
+        admin.table("studio_invites").insert(
+            {
+                "studio_id": studio_id,
+                "client_email": user.email,
+                "client_name": "Test client",
+                "token": uuid.uuid4().hex,
+                "accepted_by": user.id,
+                "accepted_at": "now()",
+            }
+        ).execute()
+
+    return admit_

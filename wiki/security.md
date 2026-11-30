@@ -241,3 +241,26 @@ the outcome here and to [log.md](log.md).
 Reviewed on branch `feature/version-comparison`, no high-confidence findings. The endpoint reads both versions
 with the caller's RLS client and the project filter; ids are typed UUIDs; nothing is written. All names and
 labels reach the page as text.
+
+## Review of invite emails and invite access (2026-11-26)
+
+- Accepting an invite needs a signed-in account whose **confirmed** email, read from Supabase Auth, equals the
+  invited address (case ignored). A refusal does not reveal the invited address. A forward cannot use up the
+  link, because only the invited address can accept it.
+- Revoked invites, and expired ones that were not accepted, answer 404 everywhere. Resend and cancel check
+  studio membership and that the invite belongs to that studio.
+- `create_project` needs an accepted invite to the studio, or membership.
+- Email: names are HTML-escaped, the subject has no line breaks, the link host comes from `APP_URL`, failures
+  log only the error type. 20 emails per studio a day; one email per invite per minute.
+- Open: the identity check is only as strong as email confirmation, which is off in the dev settings
+  ([open-items.md](open-items.md)).
+
+## Review of invite history and correction (2026-11-26)
+
+- Correction, resend, cancel and the history need membership of the studio the invite belongs to; another
+  studio's invite answers 404 and a non-member 403.
+- `public.correct_invite` is `security definer` and executable by `service_role` only; a test calls it as an
+  anonymous user, the studio's designer and another user through the Data API, and all are refused.
+- A send is claimed with a conditional update before Resend is called, so parallel requests send once.
+- `EMAIL_REDIRECT_TO` sends every invite email to one inbox. It must stay empty in production, or that inbox
+  receives every client's link ([open-items.md](open-items.md)).

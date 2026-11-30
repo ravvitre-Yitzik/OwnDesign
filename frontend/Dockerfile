@@ -1,3 +1,8 @@
+FROM node:22-alpine AS villa-assets
+WORKDIR /build
+COPY scripts/download-villa-assets.mjs scripts/download-villa-assets.mjs
+RUN node scripts/download-villa-assets.mjs
+
 # Caddy 2.11.9 (alpine), pinned by tag and by multi-arch index digest.
 FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 
@@ -11,6 +16,7 @@ COPY js /srv/js
 COPY vendor /srv/vendor
 COPY assets /srv/assets
 COPY villa /srv/villa
+COPY --from=villa-assets /build/villa/assets /srv/villa/assets
 COPY homeowner /srv/homeowner
 COPY samples /srv/samples
 

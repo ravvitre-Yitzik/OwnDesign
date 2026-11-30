@@ -28,6 +28,9 @@ First E2E run needs `uv run playwright install chromium`. Integration and E2E te
 | `backend/tests/test_tasks.py` | integration, edge | tasks: roles (only members create/delete, only the client completes), undo and reopen, ordering, isolation through the API and the Data API, inbox, input limits, malformed ids, double and concurrent completion, 200-task quota incl. parallel creates, suspended studio, database guards |
 | `frontend/tests/task-logic.test.js` | unit, edge | task split and order, role actions, form validation, open counts |
 | `frontend/tests/sse.test.js` | unit, edge | the SSE parser: a stream cut at every byte, a Hebrew letter split between chunks, CRLF and bare CR, comments, several data lines, an unknown event, an unfinished last event, a body that breaks part-way, an error event with a Hebrew message (whole and byte by byte) |
+| `backend/tests/test_walk.py` | integration, edge | walking paths: round trip, point and image bounds, malformed input, notes by both roles, isolation, RLS, quota race, suspended studio |
+| `backend/tests/test_e2e_walk.py` | end to end, edge | trace a path from a recorded video (runtime stubbed), notes, designer view, delete, narrow screen, markup as text; bad files; the real YOLOv8 model on a video with nobody in it; stranger and signed-out visitor |
+| `frontend/tests/walk.test.js` | unit, edge | path building, YOLOv8 letterbox, tensor input, output decoding and suppression |
 | `frontend/tests/plan3d.test.js` | unit, edge | 3D wall boxes, doors, windows, overlapping walls, collision, sharp corners, oversized plans |
 | `backend/tests/test_cutouts.py` | integration, edge | detection on upload and its failures, cutouts by box and point, invalid prompts, cutouts of cutouts, access by strangers and suspended studios, daily cap, separate quotas, parallel cutouts at the quota edge, source deletion, data API denies `cutout_requests` (fake vision models) |
 | `backend/tests/test_vision.py` | unit, edge, real models | letterbox, NMS, YOLO decoding, image refusal (bombs, truncation, other formats, EXIF), mask to PNG; real detection and cutout when the models are present |
@@ -89,6 +92,12 @@ model files before its tests; that step has not yet run on GitHub.
 2026-11-26, villa demo, as run by its contributor on their own Supabase project: frontend 85 passed. Backend:
 100 passed in a full run where the new villa journey timed out in a software-drawing browser; the journey was
 moved to a browser using the graphics card and passed on its own. The full suite was not run again after that.
+
+2026-11-26, "How we move" (branch `feat/walk-paths`): frontend 71 passed; `test_walk.py` 34 passed;
+`test_e2e_walk.py` 3 passed, including the real YOLOv8 model in Chromium. Full backend suite: 133 passed, 1 failed
+(`test_client_portal_entry_points`: a Supabase Auth read timeout while creating a test user; passed when run
+again alone). A one-off run with the real model on a recorded walker traced the path to within 2 % of where it was
+drawn; the screenshots in `design/walk/` come from that run.
 
 2026-11-26, after merging pull requests #9, #8 and #14: backend 100 passed (9 browser tests; the guest journey
 

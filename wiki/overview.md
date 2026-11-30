@@ -84,6 +84,11 @@ designer work on the same floor plan. AI assistance is arriving in phases: so fa
 In a pull request from a contributor (`../specs/plan-export.md`): a saved plan version downloaded from the editor
 as PDF or PNG (A4 or A3, labels, measurements, notices) or DXF for CAD, recorded in studio activity.
 
+## Built: How we move
+
+- The client films a daily route; YOLOv8 in the browser traces it over a still of the room. Client and
+  designer pin notes on it. The video stays on the device ([walk-paths.md](walk-paths.md)).
+
 ## Not built yet
 
 Saved advisor conversations and suggestions on the plan, renderings, budget, dossier,

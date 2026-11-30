@@ -632,7 +632,7 @@ run(async () => {
       $("#tab-advisor").hidden = false;
     }
     // The brief and the consultant belong to a saved project, so their links appear only here.
-    for (const page of ["design", "consultant", "tasks"]) {
+    for (const page of ["design", "walk", "consultant", "tasks"]) {
       for (const link of [$(`#tab-${page}`), $(`#nav-${page}`)]) {
         link.href = `${page}.html?project=${encodeURIComponent(projectId)}`;
         link.hidden = false;

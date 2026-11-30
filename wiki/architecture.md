@@ -54,6 +54,9 @@ Tasks (`supabase/migrations/20261126090000_project_tasks.sql`): `project_tasks` 
 `done_at`/`done_by`). SELECT through `projects`. Triggers: a 200-per-project cap (done tasks count too) and an
 update guard (a task never changes project, author or creation time; `updated_at` is kept current).
 
+Walking paths (`supabase/migrations/20261126130000_walk_paths.sql`): `walk_paths`, `walk_path_notes`, read
+through the project. Details: [walk-paths.md](walk-paths.md).
+
 ## Plan geometry
 
 One JSON document per version, validated in `backend/app/schemas.py` and edited by pure functions in
@@ -179,3 +182,7 @@ Spec: `../specs/plan-export.md`. Code: `backend/app/exports/` and `backend/app/r
   thread-safe, so every PDFium call holds one lock. DXF: ezdxf, R2010, centimetres, layers `WALLS`, `OPENINGS`,
   `FURNITURE`, `NOTES`, y flipped (plan y grows downward, CAD y upward).
 - Two exports at a time per process, one per user; beyond that 429 with `Retry-After`.
+
+- **Walking paths:** `backend/app/routes/walk.py`, `frontend/walk.html`. The person detector (YOLOv8n, ONNX)
+  runs in the browser; `walk.html` alone adds `'wasm-unsafe-eval'` to its script policy for WebAssembly.
+  See [walk-paths.md](walk-paths.md).

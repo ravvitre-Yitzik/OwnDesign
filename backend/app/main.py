@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.db import settings
 from app.responses import fail, ok
-from app.routes import advisor, consultant, design, exports, projects, studios, layout_audit, project_messages, partition, tasks
+from app.routes import advisor, consultant, design, exports, projects, studios, layout_audit, project_messages, partition, tasks, walk
 
 log = logging.getLogger(__name__)
 MAX_BODY_BYTES = 2_000_000  # a full 1000-item plan is well under this
@@ -32,6 +32,7 @@ app.include_router(project_messages.router)
 app.include_router(tasks.router)
 app.include_router(tasks.inbox_router)
 app.include_router(exports.router)
+app.include_router(walk.router)
 
 
 class BodyLimit:

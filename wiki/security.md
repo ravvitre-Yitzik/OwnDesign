@@ -241,6 +241,15 @@ project/version pairing and RLS, role label, activity metadata, `Content-Disposi
 user text in PDF (drawn as text, never parsed) and DXF (only a fixed notice), frontend (text nodes, `blob:`
 download). Not fixed: see "Plan export" in [open-items.md](open-items.md).
 
+## Review of "How we move" (2026-11-26)
+
+`security-review` on commits `00d4342..878fb02`: no finding. Checked: a path id from another project (404 before
+any write), author role set by the server, RLS and grants (SELECT only), the quota trigger (`search_path = ''`,
+no EXECUTE for users), storage paths built by the server under `<project>/walk/`, image type from the bytes,
+note and label text set as text, no `storage_path` or user ids in responses. `walk.html` alone allows
+`'wasm-unsafe-eval'` (WebAssembly for the detector). Below the bar: `author_id` and `created_by` are readable
+through direct SELECT by members of the same project.
+
 ## Every stage
 
 Run the `security-review` skill on the branch's local commits before pushing (`CLAUDE.md`, step 7), and add

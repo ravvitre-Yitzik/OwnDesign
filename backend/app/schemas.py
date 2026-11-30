@@ -273,3 +273,15 @@ class CutoutBody(Strict):
         if self.box is not None and (self.box[2] <= self.box[0] or self.box[3] <= self.box[1]):
             raise ValueError("the box must have a positive area")
         return self
+
+# ---- walking paths -----------------------------------------------------------------------------------------------
+
+MAX_PATH_POINTS = 600
+Unit = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False, strict=True)]  # strict: no booleans or numeric strings
+PathPoints = Annotated[list[tuple[Unit, Unit]], Field(min_length=2, max_length=MAX_PATH_POINTS)]
+
+
+class WalkNoteCreate(Strict):
+    x: Unit
+    y: Unit
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=280)]

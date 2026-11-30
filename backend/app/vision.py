@@ -13,7 +13,7 @@ import numpy as np
 import onnxruntime as ort
 from PIL import Image, ImageFilter, ImageOps
 
-MODELS_DIR = Path(__file__).resolve().parents[1] / "models"
+MODELS_DIR = Path(__file__).resolve().parents[1] / "models" / "cutout"
 MAX_INPUT_PIXELS = 40_000_000  # refused from the header, before any pixel is decoded
 ACCEPTED_FORMATS = {"JPEG", "PNG", "WEBP"}  # the same three types the upload route accepts
 MAX_SIDE = 1024

@@ -13,6 +13,8 @@ COPY pyproject.toml uv.lock ./
 COPY --from=ghcr.io/astral-sh/uv:0.13.6 /uv /usr/local/bin/uv
 RUN uv sync --frozen --no-dev --no-cache
 
+COPY scripts/fetch_models.py ./scripts/fetch_models.py
+RUN python -m scripts.fetch_models
 COPY app ./app
 COPY models/yolov8n.onnx ./models/yolov8n.onnx
 

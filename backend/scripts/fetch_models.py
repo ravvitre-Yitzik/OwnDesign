@@ -87,7 +87,7 @@ def fetch(model: Model, dest_dir: Path, download=_download) -> Path:
 
 
 def main() -> int:
-    models_dir = Path(__file__).resolve().parents[1] / "models"
+    models_dir = Path(__file__).resolve().parents[1] / "models" / "cutout"
     for model in MODELS:
         path = fetch(model, models_dir)
         print(f"ok  {path.name}")

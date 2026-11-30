@@ -92,6 +92,14 @@ reaches OpenAI in the suite; the real call was checked by hand once.
 135 passed, 0 skipped, 0 failed (incl. all of `test_tasks.py` and 10 browser journeys); frontend 37 passed.
 Without `backend/.env`, `test_consultant.py` cannot be collected, because it imports the app at module level.
 
+2026-11-26 (version comparison, on a machine without `backend/.env`): backend 39 passed, 79 skipped (need
+Supabase), frontend 37 passed. New: `backend/tests/test_diff.py` (17 engine tests: every change kind,
+tolerances, angles, rooms, structure, grouping, empty and 1000-item plans), `test_compare.py` (access, other
+project's version, same version, malformed input, writes nothing), `test_e2e_compare.py` (4 browser journeys),
+`frontend/tests/compare.test.js`. Then run in full against a new development database: backend 133 passed
+(browser journeys included), frontend 37 passed. That run caught one bug (the difference view hid version A
+one frame late) and three test mistakes.
+
 ## Local setup notes
 
 `backend/.env` needs `ALLOWED_ORIGINS` to include both `http://localhost:5500` and `http://127.0.0.1:5500` (the

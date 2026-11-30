@@ -36,6 +36,11 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **Client tasks** (user asked for "designer asks, client marks done"): only studio members create and delete;
   only the project's client marks done; either can reopen. No deadlines (the PRD says "if later defined"), no
   notifications yet. A designer's reopen keeps the client's note as context; the client's own undo clears it. The 200-task cap counts done tasks too.
+
+- **Version diff is deterministic and server-side** (`backend/app/diff.py`), matched by stable ids with 1 cm and
+  1 degree tolerances. No cache: versions are immutable and a diff of a residential plan takes milliseconds.
+- **"Continue from" a version reuses the editor's load-version flow**: it loads as an unsaved edit, Undo goes
+  back, saving adds a new version. No separate restore logic.
 - **Later-phase widgets shown in Stitch are left out** (AI advisor, credits, budget, compliance badges) so the UI shows no fake data.
 - **Pull requests never get secrets**; the full suite runs on push to `dev`/`main` only ([testing.md](testing.md)). Came out of the security review of the CI plan.
 
@@ -52,3 +57,9 @@ Such lines are moved here and reworded when the pull request is merged.
 - **A realistic villa demo** (contributor's pull request): warm country style, two floors, a separate page and
   not an editor feature, free downloaded models that a script fetches instead of committing them. It allows one
   inline import map by hash, which keeps the vendored files unmodified.
+
+## Proposals (not adopted)
+
+- **Version comparison is open to everyone with access to the project**, clients included. It is read only,
+  so it follows the project's existing read access. Proposed with pull request #19.
+- **Version comparison covers stages 1 and 2 of its spec**; overlay mode and an AI summary wait.

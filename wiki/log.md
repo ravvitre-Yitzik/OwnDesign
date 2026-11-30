@@ -389,3 +389,31 @@ Brought the branding preview, the plan export spec, CI and the 3D walkthrough (p
 into the client tasks branch. Conflicts were additive only (`app.css`, `log.md`, `open-items.md`,
 `overview.md`, `security.md`, `testing.md`); both sides kept. Regression: backend 135 passed (including the
 browser journeys), frontend 63 passed. Pages updated: the six above.
+
+## [2026-11-26] plan | Version comparison scope (proposal)
+Proposed with pull request #19: comparison open to everyone with access to the project, stages 1 and 2 of its
+spec. Recorded as proposals in [decisions](decisions.md).
+
+## [2026-11-26] build | Version comparison
+Diff engine, read-only endpoint, comparison view in the editor, on branch `feature/version-comparison`.
+Commits `deaa797`, `4248058`, `a0185df`, `03411b4`. Pages: [architecture](architecture.md),
+[decisions](decisions.md), [open-items](open-items.md).
+
+## [2026-11-26] test | Version comparison
+Backend 39 passed, 79 skipped (no Supabase keys), frontend 37 passed. API and browser tests written, not run.
+Pages: [testing](testing.md).
+
+## [2026-11-26] security | Review of version comparison
+No high-confidence findings. Pages: [security](security.md).
+
+## [2026-11-26] test | Version comparison on a real database
+Merged `dev` into the branch. Full run against the new development project: backend 133 passed, frontend 37
+passed. Fixed: version A now hides at once in the difference view; three assertions in
+`test_e2e_compare.py`. Pages: [testing](testing.md), [open-items](open-items.md).
+
+## [2026-11-26] build | Review of pull request #19 addressed
+Merged the latest `dev`. Fixed: the details panel no longer shows "null"; the comparison and the 3D walkthrough
+cannot be open together (each button is disabled while the other view is open, and opening the comparison
+closes a walk); a same-version pick cancels an answer still on its way; `groups` lists change ids instead of
+repeating the changes. Tests: another studio's designer is refused; browser checks use `expect`. Backend 134
+passed, frontend 64 passed. Pages: [decisions](decisions.md), [architecture](architecture.md).

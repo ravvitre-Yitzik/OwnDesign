@@ -331,3 +331,12 @@ Model RF-DETR Small; ONNX file in a private Supabase Storage bucket, checked by 
 request with the export concurrency limits; accepted items also offered under "My items" in the editor palette;
 confidence threshold 0.4 ("Not sure" below 0.6); only accepted items are stored. Specification first, as its own
 pull request. All await the owner. Pages: [index](index.md).
+
+## [2026-11-26] build | 3D villa demo (in the contributor's fork)
+Stand-alone page at `/villa/`, asset download script, home page link, tests. Chosen by the contributor.
+Commits `5ed3396`, `23a8007`, `8b4e691`. Frontend 85 passed; see [testing](testing.md) for the backend run.
+Pages: [overview](overview.md), [architecture](architecture.md), [decisions](decisions.md),
+[open-items](open-items.md).
+
+## [2026-11-26] security | Review of the villa demo (in the contributor's fork)
+No finding. Pages: [security](security.md).
